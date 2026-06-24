@@ -2,13 +2,60 @@
 <html lang="en">
     <head>
         <meta charset="utf-8"/>
-        <title>Lumora Dental | Modern, Gentle Dentistry</title>
-        <meta content="Lumora Dental is a modern dental clinic offering gentle, expert care &#x2014; from preventive checkups and cosmetic dentistry to restorative treatments and orthodontics. Book your visit today." name="description"/>
-        <meta content="Lumora Dental | Modern, Gentle Dentistry" property="og:title"/>
-        <meta content="Lumora Dental is a modern dental clinic offering gentle, expert care &#x2014; from preventive checkups and cosmetic dentistry to restorative treatments and orthodontics. Book your visit today." property="og:description"/>
+        <title>Redesign Dental Clinic | Great Teeth Are Always in Style | Banjara Hills, Hyderabad</title>
+        <meta name="robots" content="index, follow">
+        <!-- LOCAL SEO SCHEMA MARKUP -->
+        <script type="application/ld+json">
+        {
+          "@context": "https://schema.org",
+          "@type": "Dentist",
+          "name": "Redesign Dental Clinic",
+          "url": "https://redesign-dental.vercel.app",
+          "telephone": "+917386256486",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Hyderabad",
+            "addressRegion": "Telangana",
+            "addressCountry": "IN"
+          },
+          "openingHours": ["Mo-Sa 09:00-20:00"],
+          "priceRange": "₹₹",
+          "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": 17.4142173,
+            "longitude": 78.4504535
+          }
+        }
+        </script>
+        <!-- SUPABASE SDK -->
+        <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+        <script>
+          // ── SUPABASE CONFIG ──────────────────────────────────────────────
+          // 1. Go to https://supabase.com → create a free project
+          // 2. Project Settings → API → copy Project URL + anon/public key
+          // 3. Paste below, then run the SQL in your Supabase SQL Editor:
+          //
+          //    create table appointments (
+          //      id uuid primary key default gen_random_uuid(),
+          //      name text, phone text, email text,
+          //      date text, time text, service text,
+          //      message text, notes text, status text default 'pending',
+          //      created_at timestamptz default now()
+          //    );
+          //    alter table appointments enable row level security;
+          //    create policy "public insert" on appointments for insert with check (true);
+          //    create policy "admin all" on appointments for all using (auth.role() = 'authenticated');
+          // ──────────────────────────────────────────────────────────
+          const SUPABASE_URL      = 'https://yuscpiwmmcbajvdslxzr.supabase.co';
+          const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inl1c2NwaXdtbWNiYWp2ZHNseHpyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE5MzYwMzYsImV4cCI6MjA5NzUxMjAzNn0.ruYM81IB08w7N5ZDfiu9fjzuZzcl0jloHxU4xF5pwHc';
+          window._supabase = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        </script>
+        <meta content="Redesign Dental Clinic in Banjara Hills, Hyderabad — offering dental implants, root canal treatment, teeth whitening, braces, cosmetic dentistry, laser dentistry, smile makeovers, crowns &amp; bridges, and more. Book your visit today." name="description"/>
+        <meta content="Redesign Dental Clinic | Great Teeth Are Always in Style" property="og:title"/>
+        <meta content="Expert dental care in Banjara Hills, Hyderabad. Services include dental implants, teeth whitening, braces, cosmetic dentistry, laser dentistry, and smile makeovers. Call +91 7386256486." property="og:description"/>
         <meta content="assets/img/gen_dentist-examining-patients-teeth-close-up_1.jpg" property="og:image"/>
-        <meta content="Lumora Dental | Modern, Gentle Dentistry" name="twitter:title"/>
-        <meta content="Lumora Dental is a modern dental clinic offering gentle, expert care &#x2014; from preventive checkups and cosmetic dentistry to restorative treatments and orthodontics. Book your visit today." name="twitter:description"/>
+        <meta content="Redesign Dental Clinic | Great Teeth Are Always in Style" name="twitter:title"/>
+        <meta content="Expert dental care in Banjara Hills, Hyderabad. Dental implants, teeth whitening, braces, cosmetic dentistry &amp; more. Call +91 7386256486." name="twitter:description"/>
         <meta content="assets/img/gen_dentist-examining-patients-teeth-close-up_1.jpg" name="twitter:image"/>
         <meta property="og:type" content="website"/>
         <meta content="summary_large_image" name="twitter:card"/>
@@ -46,7 +93,7 @@
             <div data-collapse="medium" data-animation="default" data-duration="400" fs-scrolldisable-element="smart-nav" data-easing="ease" data-easing2="ease" role="banner" class="navbar_wrap w-nav">
                 <div class="navbar_container">
                     <a href="index.html" aria-current="page" class="navbar_logo w-nav-brand w--current">
-                        <img loading="eager" src="assets/img/lumora-logo-dark.svg" alt="Lumora logo" class="logo_image"/>
+                        <img loading="eager" src="assets/img/lumora-logo-dark.svg" alt="Redesign Dental Clinic logo" class="logo_image"/>
                     </a>
                     <div class="navbar-content_wrap">
                         <nav role="navigation" class="navbar_menu w-nav-menu">
@@ -58,6 +105,9 @@
                             </a>
                             <a href="service.html" class="navbar_link w-inline-block">
                                 <div>Services</div>
+                            </a>
+                            <a href="gallery.html" class="navbar_link w-inline-block">
+                                <div>Gallery</div>
                             </a>
                             <a href="blog.html" class="navbar_link w-inline-block">
                                 <div>Blog</div>
@@ -83,13 +133,16 @@
                                             <a href="service.html" data-animation="text-flip" class="navbar-dropdown_link w-inline-block">
                                                 <div>Services</div>
                                             </a>
+                                            <a href="gallery.html" data-animation="text-flip" class="navbar-dropdown_link w-inline-block">
+                                                <div>Gallery</div>
+                                            </a>
                                             <a href="service.html" data-animation="text-flip" class="navbar-dropdown_link w-inline-block">
                                                 <div>Services Details</div>
                                             </a>
                                             <a href="about.html" data-animation="text-flip" class="navbar-dropdown_link w-inline-block">
                                                 <div>Doctor Details</div>
                                             </a>
-                                            <a href="https://calendly.com/shreyasrajsony11" data-animation="text-flip" class="navbar-dropdown_link w-inline-block">
+                                            <a href="#" data-animation="text-flip" class="navbar-dropdown_link w-inline-block" onclick="window.openBookingModal && window.openBookingModal(event); return false;">
                                                 <div>Contact Us</div>
                                             </a>
                                         </div>
@@ -125,15 +178,15 @@
                                     </div>
                                     <div class="navbar-dropdown_bottom">
                                         <p class="dropdown-info_text">
-                                            &copy; 2026 Lumora Dental
+                                            &copy; 2026 Redesign Dental Clinic
                                         </p>
                                         <div class="navbar-dropdown_social">
-                                            <a aria-label="social-icon" href="https://www.facebook.com" target="_blank" class="dropdown-social_icon-item w-inline-block">
+                                            <a aria-label="social-icon" href="https://www.facebook.com/RedesignDental" target="_blank" class="dropdown-social_icon-item w-inline-block">
                                                 <svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 16 24" fill="none" class="social_icon is-facebook">
                                                     <path d="M12.2558 5.33333H8.92242C8.30875 5.33333 7.81131 5.8308 7.81131 6.44444V9.77778H12.2558C12.3821 9.77498 12.502 9.83378 12.5771 9.93544C12.6522 10.0371 12.6733 10.1689 12.6335 10.2889L11.8113 12.7333C11.7355 12.9577 11.5259 13.1093 11.2891 13.1111H7.81131V21.4444C7.81131 21.7512 7.56253 22 7.25575 22H4.47798C4.17116 22 3.92242 21.7512 3.92242 21.4444V13.1111H2.25575C1.94893 13.1111 1.7002 12.8623 1.7002 12.5556V10.3333C1.7002 10.0266 1.94893 9.77778 2.25575 9.77778H3.92242V6.44444C3.92242 3.98984 5.9123 2 8.36687 2H12.2558C12.5625 2 12.8113 2.24873 12.8113 2.55556V4.77778C12.8113 5.0846 12.5625 5.33333 12.2558 5.33333Z" fill="currentColor"></path>
                                                 </svg>
                                             </a>
-                                            <a aria-label="social-icon" href="https://www.instagram.com" target="_blank" class="dropdown-social_icon-item w-inline-block">
+                                            <a aria-label="social-icon" href="https://www.instagram.com/redesign.dental.clinics/" target="_blank" class="dropdown-social_icon-item w-inline-block">
                                                 <svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 26 24" fill="none">
                                                     <path fill-rule="evenodd" clip-rule="evenodd" d="M17.8194 2H8.93056C5.86231 2 3.375 4.48731 3.375 7.55556V16.4444C3.375 19.5127 5.86231 22 8.93056 22H17.8194C20.8876 22 23.375 19.5127 23.375 16.4444V7.55556C23.375 4.48731 20.8876 2 17.8194 2ZM21.4305 16.4444C21.4244 18.4362 19.8112 20.0494 17.8194 20.0556H8.93056C6.93873 20.0494 5.32555 18.4362 5.31945 16.4444V7.55556C5.32555 5.56372 6.93873 3.95054 8.93056 3.94444H17.8194C19.8112 3.95054 21.4244 5.56372 21.4305 7.55556V16.4444ZM18.6527 7.83333C19.2664 7.83333 19.7638 7.33587 19.7638 6.72222C19.7638 6.10858 19.2664 5.61111 18.6527 5.61111C18.0391 5.61111 17.5416 6.10858 17.5416 6.72222C17.5416 7.33587 18.0391 7.83333 18.6527 7.83333ZM13.375 7C10.6136 7 8.375 9.23858 8.375 12C8.375 14.7614 10.6136 17 13.375 17C16.1364 17 18.375 14.7614 18.375 12C18.378 10.673 17.8521 9.39952 16.9137 8.4612C15.9754 7.52288 14.702 6.99704 13.375 7ZM10.3194 12C10.3194 13.6876 11.6874 15.0556 13.375 15.0556C15.0625 15.0556 16.4305 13.6876 16.4305 12C16.4305 10.3124 15.0625 8.94444 13.375 8.94444C11.6874 8.94444 10.3194 10.3124 10.3194 12Z" fill="currentColor"></path>
                                                 </svg>
@@ -151,7 +204,7 @@
                         <div class="navbar-button_wrapper">
                             <div class="navbar_button hide-mobile">
                                 <div class="button-container">
-                                    <a data-wf--button-primary--variant="light-small" href="https://calendly.com/shreyasrajsony11" class="button_primary w-variant-fb89ee7f-8db1-8e54-55c6-075f0151c951 w-inline-block">
+                                    <a data-wf--button-primary--variant="light-small" href="#" onclick="window.openBookingModal && window.openBookingModal(event); return false;" class="button_primary w-variant-fb89ee7f-8db1-8e54-55c6-075f0151c951 w-inline-block">
                                         <div class="button_inner">
                                             <div class="button-text_wrap">
                                                 <div class="button_text">Get Appointment</div>
@@ -194,10 +247,10 @@
                             <div class="section_component">
                                 <div class="home-hero_content">
                                     <div class="margin-bottom margin-16px">
-                                        <h1 hero-text-split="" data-wf-target="[[[&quot;6989a716ebe888bb965ec33c&quot;,&quot;15f4ab3a-4cb8-bb3e-3e46-bdbd57d995b3&quot;],[]]]" data-w-id="15f4ab3a-4cb8-bb3e-3e46-bdbd57d995b3" style="-webkit-transform:translate3d(0, 25%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 25%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 25%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 25%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);opacity:0" class="hero-text-split">Trusted Dental Care for Every Generation</h1>
+                                        <h1 hero-text-split="" data-wf-target="[[[&quot;6989a716ebe888bb965ec33c&quot;,&quot;15f4ab3a-4cb8-bb3e-3e46-bdbd57d995b3&quot;],[]]]" data-w-id="15f4ab3a-4cb8-bb3e-3e46-bdbd57d995b3" style="-webkit-transform:translate3d(0, 25%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 25%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 25%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 25%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);opacity:0" class="hero-text-split">Great teeth are always in style</h1>
                                     </div>
                                     <div class="margin-bottom margin-32px">
-                                        <p data-w-id="59cae1c0-9ae0-0825-f9e9-7645d908b0e0" style="opacity:0" class="home-hero_para">We combine modern technology with heartfelt service to ensure every generation.</p>
+                                        <p data-w-id="59cae1c0-9ae0-0825-f9e9-7645d908b0e0" style="opacity:0" class="home-hero_para">Serving Banjara Hills, Hyderabad with advanced dental care — implants, orthodontics, cosmetic dentistry and more. Your smile, perfected.</p>
                                     </div>
                                     <div data-w-id="123dbd0a-737f-01ae-eb77-4a2f18726493" style="opacity:0" class="button-container">
                                         <a data-wf--button-primary--variant="light" href="https://calendly.com/shreyasrajsony11" class="button_primary w-variant-62db4792-8717-dbe8-e811-0d36eb02f9ec w-inline-block">
@@ -225,7 +278,7 @@
                                             <div class="lead-form_title">Book a visit</div>
                                             <div class="lead-form_sub">Get a callback within 10 minutes</div>
                                         </div>
-                                        <form class="lead-form" onsubmit="return lumoraLead(event)">
+                                        <form class="lead-form" onsubmit="return redesignLead(event)">
                                             <input class="lead-form_input" type="text" name="name" placeholder="Your name" required="">
                                             <input class="lead-form_input" type="tel" name="phone" placeholder="Phone number" required="">
                                             <button class="lead-form_btn" type="submit">Request a callback</button>
@@ -281,11 +334,11 @@
                                                 <h2 class="our-info_title">Emergency Contact</h2>
                                             </div>
                                             <div class="our-info_item-body">
-                                                <a href="tel:+919307512816" class="our-info_item-link w-inline-block">
-                                                    <div class="our-info_item-para">Call : +91 9307512816</div>
+                                                <a href="tel:+917386256486" class="our-info_item-link w-inline-block">
+                                                    <div class="our-info_item-para">Call : +91 7386256486</div>
                                                 </a>
-                                                <a href="mailto:hello@lumoradental.com?subject=contact" class="our-info_item-link w-inline-block">
-                                                    <div class="our-info_item-para">Email: hello@lumoradental.com</div>
+                                                <a href="mailto:hello@redesigndentalclinic.com?subject=contact" class="our-info_item-link w-inline-block">
+                                                    <div class="our-info_item-para">Email: hello@redesigndentalclinic.com</div>
                                                 </a>
                                             </div>
                                         </div>
@@ -639,7 +692,7 @@
                                                         Comprehensive Dental Care for <span class="text-highlighted">Every Smile</span>
                                                     </h2>
                                                 </div>
-                                                <p data-w-id="6dfeacc9-c462-98c5-51c9-b2e521b474e8" style="-webkit-transform:translate3d(0, 25%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 25%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 25%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 25%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);opacity:0">At Lumora, we combine expertise, compassion, and modern technology to create a dental experience that patients truly value.</p>
+                                                <p data-w-id="6dfeacc9-c462-98c5-51c9-b2e521b474e8" style="-webkit-transform:translate3d(0, 25%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 25%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 25%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 25%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);opacity:0">At Redesign Dental Clinic, we combine expertise, compassion, and modern technology to create a dental experience that patients truly value.</p>
                                             </div>
                                             <div id="w-node-_17c80cc5-2289-6c10-a51b-0f6f1a06e885-965ec33c" data-w-id="17c80cc5-2289-6c10-a51b-0f6f1a06e885" style="-webkit-transform:translate3d(0, 25%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 25%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 25%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 25%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);opacity:0" class="home-service_button">
                                                 <a data-wf--button-primary--variant="base" href="service.html" class="button_primary w-inline-block">
@@ -1035,16 +1088,16 @@
                                                 <a aria-label="doctors profile" href="about.html" class="team-image_wrap w-inline-block">
                                                     <div class="image-animation-trigger">
                                                         <div class="image-animation-scale">
-                                                            <img src="assets/img/gen_team-image-6.jpg" loading="lazy" data-w-id="b31b0ed0-2f34-bf61-f35a-29f8c9197fdb" alt="Dr. Olivia Thompson" class="team_image"/>
+                                                            <img src="assets/img/dr_suhail_syed.jpg" loading="lazy" data-w-id="b31b0ed0-2f34-bf61-f35a-29f8c9197fdb" alt="Dr. Suhail Syed" class="team_image"/>
                                                         </div>
                                                     </div>
                                                 </a>
                                                 <div class="team-item_content">
                                                     <a aria-label="doctor&#x27;s profile" href="about.html" class="team-menmber_wrap w-inline-block">
-                                                        <h3 class="team-menmber_name">Dr. Olivia Thompson</h3>
+                                                        <h3 class="team-menmber_name">Dr. Suhail Syed</h3>
                                                     </a>
                                                     <div class="team-menuber_info">
-                                                        <p class="team-menuber_designation">Pediatric Dentist</p>
+                                                        <p class="team-menuber_designation">Lead Dentist &amp; Implantologist</p>
                                                         <div class="team-menuber_social">
                                                             <a aria-label="team social link" href="http://instagram.com/" target="_blank" class="team-menuber_social-item w-inline-block">
                                                                 <svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24" fill="none" vector-effect="non-scaling-stroke" preserveAspectRatio="none">
@@ -1066,16 +1119,16 @@
                                                 <a aria-label="doctors profile" href="about.html" class="team-image_wrap w-inline-block">
                                                     <div class="image-animation-trigger">
                                                         <div class="image-animation-scale">
-                                                            <img src="assets/img/gen_team-image-5.jpg" loading="lazy" data-w-id="b31b0ed0-2f34-bf61-f35a-29f8c9197fdb" alt="Dr. Rishi" sizes="100vw" srcset="assets/img/gen_team-image-5.jpg 500w, assets/img/gen_team-image-5.jpg 742w" class="team_image"/>
+                                                            <img src="assets/img/gen_team-image-2.jpg" loading="lazy" data-w-id="b31b0ed0-2f34-bf61-f35a-29f8c9197fdb" alt="Dr. Nisar Ahmed" sizes="100vw" srcset="assets/img/gen_team-image-2.jpg 500w, assets/img/gen_team-image-2.jpg 742w" class="team_image"/>
                                                         </div>
                                                     </div>
                                                 </a>
                                                 <div class="team-item_content">
                                                     <a aria-label="doctor&#x27;s profile" href="about.html" class="team-menmber_wrap w-inline-block">
-                                                        <h3 class="team-menmber_name">Dr. Rishi</h3>
+                                                        <h3 class="team-menmber_name">Dr. Nisar Ahmed</h3>
                                                     </a>
                                                     <div class="team-menuber_info">
-                                                        <p class="team-menuber_designation">Pediatric Dentist</p>
+                                                        <p class="team-menuber_designation">Orthodontist &amp; Smile Specialist</p>
                                                         <div class="team-menuber_social">
                                                             <a aria-label="team social link" href="http://instagram.com/" target="_blank" class="team-menuber_social-item w-inline-block">
                                                                 <svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24" fill="none" vector-effect="non-scaling-stroke" preserveAspectRatio="none">
@@ -1097,16 +1150,16 @@
                                                 <a aria-label="doctors profile" href="about.html" class="team-image_wrap w-inline-block">
                                                     <div class="image-animation-trigger">
                                                         <div class="image-animation-scale">
-                                                            <img src="assets/img/gen_team-image-4.jpg" loading="lazy" data-w-id="b31b0ed0-2f34-bf61-f35a-29f8c9197fdb" alt="Dr. Emman Collins" sizes="100vw" srcset="assets/img/gen_team-image-4.jpg 500w, assets/img/gen_team-image-4.jpg 748w" class="team_image"/>
+                                                            <img src="assets/img/gen_team-image-3.jpg" loading="lazy" data-w-id="b31b0ed0-2f34-bf61-f35a-29f8c9197fdb" alt="Dr. Mousa Jeelani" sizes="100vw" srcset="assets/img/gen_team-image-3.jpg 500w, assets/img/gen_team-image-3.jpg 748w" class="team_image"/>
                                                         </div>
                                                     </div>
                                                 </a>
                                                 <div class="team-item_content">
                                                     <a aria-label="doctor&#x27;s profile" href="about.html" class="team-menmber_wrap w-inline-block">
-                                                        <h3 class="team-menmber_name">Dr. Emman Collins</h3>
+                                                        <h3 class="team-menmber_name">Dr. Mousa Jeelani</h3>
                                                     </a>
                                                     <div class="team-menuber_info">
-                                                        <p class="team-menuber_designation">Pediatric Dentist</p>
+                                                        <p class="team-menuber_designation">Cosmetic Dentist &amp; Laser Expert</p>
                                                         <div class="team-menuber_social">
                                                             <a aria-label="team social link" href="http://instagram.com/" target="_blank" class="team-menuber_social-item w-inline-block">
                                                                 <svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24" fill="none" vector-effect="non-scaling-stroke" preserveAspectRatio="none">
@@ -1173,7 +1226,7 @@
                                         </h2>
                                     </div>
                                     <div data-w-id="171cabe9-c174-cdd1-e2ad-0a13d16a9e7c" style="-webkit-transform:translate3d(0, 25%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 25%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 25%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 25%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);opacity:0" class="home-value_header-para">
-                                        <p class="body-text-18px">At Lumora, we combine expertise, compassion, and modern technology to create a dental experience that patients truly value.</p>
+                                        <p class="body-text-18px">At Redesign Dental Clinic, we combine expertise, compassion, and modern technology to create a dental experience that patients truly value.</p>
                                     </div>
                                 </div>
                             </div>
@@ -1299,12 +1352,12 @@
                                                             <img src="assets/img/gen_testimonial-author-1.jpg" loading="lazy" alt="Testimonial image" class="testimonial-author_image"/>
                                                         </div>
                                                         <div class="testimonial-author_info">
-                                                            <h3 class="testimonial-author_name">Kristin Watson</h3>
-                                                            <div class="testimonial-author_designation">Business Owner</div>
+                                                            <h3 class="testimonial-author_name">Priya Reddy</h3>
+                                                            <div class="testimonial-author_designation">Marketing Professional, Banjara Hills</div>
                                                         </div>
                                                     </div>
                                                     <div class="testimonial-slider_quotes-wrap">
-                                                        <p class="testimonial-slider_quotes">“I’ve always been nervous about visiting the dentist, but Lumora changed everything. The staff is warm, and the care is exceptional. I finally enjoy smiling again.”</p>
+                                                        <p class="testimonial-slider_quotes">&ldquo;I had been putting off my dental implant for years out of fear. Dr. Suhail Syed at Redesign Dental Clinic made the entire experience pain-free and comfortable. The clinic is spotless, modern, and the staff genuinely care about you. Best dental decision I&rsquo;ve ever made!&rdquo;</p>
                                                     </div>
                                                 </div>
                                             </div>
@@ -1315,12 +1368,12 @@
                                                             <img src="assets/img/gen_testimonial-author-2.jpg" loading="lazy" alt="Testimonial image" class="testimonial-author_image"/>
                                                         </div>
                                                         <div class="testimonial-author_info">
-                                                            <h3 class="testimonial-author_name">Michael Carter</h3>
-                                                            <div class="testimonial-author_designation">Business Consultant</div>
+                                                            <h3 class="testimonial-author_name">Mohammed Farhan</h3>
+                                                            <div class="testimonial-author_designation">IT Manager, Hyderabad</div>
                                                         </div>
                                                     </div>
                                                     <div class="testimonial-slider_quotes-wrap">
-                                                        <p class="testimonial-slider_quotes">“The team made my dental visit incredibly comfortable. Professional care, clear explanations, and excellent results. I finally feel confident about my smile again.”</p>
+                                                        <p class="testimonial-slider_quotes">&ldquo;Dr. Nisar Ahmed fixed my smile with braces and it completely transformed my confidence. The entire team at Redesign Dental Clinic is professional, patient, and thorough. I travel from across the city just to come here &mdash; totally worth it!&rdquo;</p>
                                                     </div>
                                                 </div>
                                             </div>
@@ -1331,12 +1384,12 @@
                                                             <img src="assets/img/gen_testimonial-author-3.jpg" loading="lazy" alt="Testimonial image" class="testimonial-author_image"/>
                                                         </div>
                                                         <div class="testimonial-author_info">
-                                                            <h3 class="testimonial-author_name">Daniel Hughes</h3>
-                                                            <div class="testimonial-author_designation">Software Engineer</div>
+                                                            <h3 class="testimonial-author_name">Anusha Sharma</h3>
+                                                            <div class="testimonial-author_designation">School Teacher, Hyderabad</div>
                                                         </div>
                                                     </div>
                                                     <div class="testimonial-slider_quotes-wrap">
-                                                        <p class="testimonial-slider_quotes">“From consultation to treatment, everything was smooth and stress-free. The dentist was gentle, and the staff was supportive. Highly recommend their dental services.”</p>
+                                                        <p class="testimonial-slider_quotes">&ldquo;The teeth whitening and smile makeover treatment by Dr. Mousa Jeelani at Redesign Dental was truly remarkable. I walked in feeling self-conscious and walked out glowing. The clinic uses the latest laser techniques, and the results speak for themselves. Highly recommended!&rdquo;</p>
                                                     </div>
                                                 </div>
                                             </div>
@@ -1412,8 +1465,9 @@
                             <div class="blog_element">
                                 <div class="w-dyn-list">
                                     <div role="list" class="blog_list w-dyn-items">
-                                        <div role="listitem" class="w-dyn-item">
-                                            <a href="blog.html" class="blog_item w-inline-block">
+                                        <!-- Blog post links fixed to # — Coming Soon -->
+                                        <div role="listitem" class="w-dyn-item" style="position:relative">
+                                            <a href="#" class="blog_item w-inline-block">
                                                 <div class="blog-content_wrap">
                                                     <div class="blog-item_content">
                                                         <div class="blog-item_content-inner">
@@ -1430,16 +1484,17 @@
                                                     </div>
                                                 </div>
                                                 <div class="blog-item_image-wrap">
-                                                    <img src="assets/img/gen_blog-image-6.jpg" loading="lazy" alt="" sizes="100vw" srcset="assets/img/gen_blog-image-6.jpg 500w, assets/img/gen_blog-image-6.jpg 800w, assets/img/gen_blog-image-6.jpg 1080w, assets/img/gen_blog-image-6.jpg 1600w, assets/img/gen_blog-image-6.jpg 1620w" class="blog-item_image"/>
+                                                    <img src="assets/img/gen_blog-image-6.jpg" loading="lazy" alt="Dental myths article thumbnail" sizes="100vw" srcset="assets/img/gen_blog-image-6.jpg 500w, assets/img/gen_blog-image-6.jpg 800w, assets/img/gen_blog-image-6.jpg 1080w, assets/img/gen_blog-image-6.jpg 1600w, assets/img/gen_blog-image-6.jpg 1620w" class="blog-item_image"/>
                                                 </div>
                                             </a>
+                                            <span style="position:absolute;top:12px;right:12px;background:#41534D;color:#fff;font-size:11px;font-weight:700;padding:4px 10px;border-radius:50px;letter-spacing:.05em;text-transform:uppercase">Coming Soon</span>
                                         </div>
-                                        <div role="listitem" class="w-dyn-item">
-                                            <a href="blog.html" class="blog_item w-inline-block">
+                                        <div role="listitem" class="w-dyn-item" style="position:relative">
+                                            <a href="#" class="blog_item w-inline-block">
                                                 <div class="blog-content_wrap">
                                                     <div class="blog-item_content">
                                                         <div class="blog-item_content-inner">
-                                                            <h2 class="blog-item_title">The truth about flossing: why skipping it isn’t an option</h2>
+                                                            <h2 class="blog-item_title">The truth about flossing: why skipping it isn't an option</h2>
                                                             <div class="blog-item_cta">
                                                                 <div>Read More</div>
                                                                 <div class="blog-item_icon-wrap">
@@ -1452,12 +1507,13 @@
                                                     </div>
                                                 </div>
                                                 <div class="blog-item_image-wrap">
-                                                    <img src="assets/img/gen_blog-image-5.jpg" loading="lazy" alt="" sizes="100vw" srcset="assets/img/gen_blog-image-5.jpg 500w, assets/img/gen_blog-image-5.jpg 800w, assets/img/gen_blog-image-5.jpg 1080w, assets/img/gen_blog-image-5.jpg 1600w, assets/img/gen_blog-image-5.jpg 1620w" class="blog-item_image"/>
+                                                    <img src="assets/img/gen_blog-image-5.jpg" loading="lazy" alt="Flossing guide article thumbnail" sizes="100vw" srcset="assets/img/gen_blog-image-5.jpg 500w, assets/img/gen_blog-image-5.jpg 800w, assets/img/gen_blog-image-5.jpg 1080w, assets/img/gen_blog-image-5.jpg 1600w, assets/img/gen_blog-image-5.jpg 1620w" class="blog-item_image"/>
                                                 </div>
                                             </a>
+                                            <span style="position:absolute;top:12px;right:12px;background:#41534D;color:#fff;font-size:11px;font-weight:700;padding:4px 10px;border-radius:50px;letter-spacing:.05em;text-transform:uppercase">Coming Soon</span>
                                         </div>
-                                        <div role="listitem" class="w-dyn-item">
-                                            <a href="blog.html" class="blog_item w-inline-block">
+                                        <div role="listitem" class="w-dyn-item" style="position:relative">
+                                            <a href="#" class="blog_item w-inline-block">
                                                 <div class="blog-content_wrap">
                                                     <div class="blog-item_content">
                                                         <div class="blog-item_content-inner">
@@ -1474,10 +1530,11 @@
                                                     </div>
                                                 </div>
                                                 <div class="blog-item_image-wrap">
-                                                    <img src="assets/img/gen_blog-image-4.jpg" loading="lazy" alt="" sizes="100vw" srcset="assets/img/gen_blog-image-4.jpg 500w, assets/img/gen_blog-image-4.jpg 800w, assets/img/gen_blog-image-4.jpg 1080w, assets/img/gen_blog-image-4.jpg 1600w, assets/img/gen_blog-image-4.jpg 1620w" class="blog-item_image"/>
+                                                    <img src="assets/img/gen_blog-image-4.jpg" loading="lazy" alt="Brushing guide article thumbnail" sizes="100vw" srcset="assets/img/gen_blog-image-4.jpg 500w, assets/img/gen_blog-image-4.jpg 800w, assets/img/gen_blog-image-4.jpg 1080w, assets/img/gen_blog-image-4.jpg 1600w, assets/img/gen_blog-image-4.jpg 1620w" class="blog-item_image"/>
                                                 </div>
                                             </a>
-                                        </div>
+                                            <span style="position:absolute;top:12px;right:12px;background:#41534D;color:#fff;font-size:11px;font-weight:700;padding:4px 10px;border-radius:50px;letter-spacing:.05em;text-transform:uppercase">Coming Soon</span>
+                                        </div>    </div>
                                     </div>
                                 </div>
                             </div>
@@ -1708,14 +1765,14 @@
                     <div class="container">
                         <div data-w-id="a1b41f4f-e78b-52e6-2492-2ff9a80f251e" class="footer_header">
                             <a id="w-node-_69a072d1-69e6-8783-2548-858b3e84bf4f-4af74ce9" href="index.html" aria-current="page" class="footer_brand w-inline-block w--current">
-                                <img src="assets/img/lumora-logo-dark.svg" loading="lazy" alt="Lumora logo" class="brand_logo"/>
+                                <img src="assets/img/lumora-logo-dark.svg" loading="lazy" alt="Redesign Dental Clinic logo" class="brand_logo"/>
                             </a>
                             <div class="footer-contact_wrap">
-                                <a href="tel:+91 9307512816" class="footer-contact_link w-inline-block">
-                                    <div>+91 9307512816</div>
+                                <a href="tel:+91 7386256486" class="footer-contact_link w-inline-block">
+                                    <div>+91 7386256486</div>
                                 </a>
-                                <a href="mailto:hello@lumoradental.com?subject=Support" class="footer-contact_link w-inline-block">
-                                    <div>hello@lumoradental.com</div>
+                                <a href="mailto:hello@redesigndentalclinic.com?subject=Support" class="footer-contact_link w-inline-block">
+                                    <div>hello@redesigndentalclinic.com</div>
                                 </a>
                             </div>
                         </div>
@@ -1759,9 +1816,13 @@
                                         <a href="service.html" class="footer-menu_link w-inline-block">
                                             <div>Services</div>
                                         </a>
+                                        <a href="gallery.html" class="footer-menu_link w-inline-block">
+                                            <div>Gallery</div>
+                                        </a>
                                         <a href="blog.html" class="footer-menu_link w-inline-block">
                                             <div>Blogs</div>
                                         </a>
+                                        <!-- Admin Portal link removed from public navigation -->
                                     </div>
                                 </div>
                                 <div id="w-node-_8ecb3a12-ee6e-7ca0-b061-e7854131557d-4af74ce9" class="footer-links-column">
@@ -1784,7 +1845,7 @@
                                 <div id="w-node-_02084d99-4d3e-67aa-07d3-fc9302298ce0-4af74ce9" class="footer-links-column">
                                     <div class="footer-menu_title">Follow us</div>
                                     <div class="footer-menu_link-wrap is-social">
-                                        <a href="#" target="_blank" class="footer-menu_link w-inline-block">
+                                        <a href="https://www.facebook.com/RedesignDental" target="_blank" class="footer-menu_link w-inline-block">
                                             <div class="footer-social_icon">
                                                 <svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 16 16" fill="none" vector-effect="non-scaling-stroke" preserveAspectRatio="none">
                                                     <path d="M9.33464 8.9987H11.0013L11.668 6.33203H9.33464V4.9987C9.33464 4.31244 9.33464 3.66536 10.668 3.66536H11.668V1.42543C11.4508 1.3966 10.63 1.33203 9.76324 1.33203C7.95357 1.33203 6.66797 2.4366 6.66797 4.46517V6.33203H4.66797V8.9987H6.66797V14.6654H9.33464V8.9987Z" fill="currentColor"></path>
@@ -1808,13 +1869,17 @@
                                             </div>
                                             <div>LinkedIn</div>
                                         </a>
-                                        <a href="#" target="_blank" class="footer-menu_link w-inline-block">
+                                        <a href="https://www.instagram.com/redesign.dental.clinics/" target="_blank" class="footer-menu_link w-inline-block">
                                             <div class="footer-social_icon">
                                                 <svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 16 16" fill="none" vector-effect="non-scaling-stroke" preserveAspectRatio="none">
                                                     <path d="M8.00067 5.99967C6.89573 5.99967 6.00065 6.89507 6.00065 7.99967C6.00065 9.10454 6.89607 9.99967 8.00067 9.99967C9.10553 9.99967 10.0007 9.10427 10.0007 7.99967C10.0007 6.89481 9.10527 5.99967 8.00067 5.99967ZM8.00067 4.66634C9.84093 4.66634 11.334 6.15774 11.334 7.99967C11.334 9.84001 9.8426 11.333 8.00067 11.333C6.16034 11.333 4.66732 9.84161 4.66732 7.99967C4.66732 6.15936 6.15872 4.66634 8.00067 4.66634ZM12.334 4.49911C12.334 4.95918 11.9601 5.33245 11.5007 5.33245C11.0406 5.33245 10.6673 4.95861 10.6673 4.49911C10.6673 4.03961 11.0411 3.66634 11.5007 3.66634C11.9595 3.66576 12.334 4.03961 12.334 4.49911ZM8.00067 2.66634C6.351 2.66634 6.08212 2.67071 5.31484 2.70487C4.7921 2.72941 4.44168 2.79972 4.1161 2.92612C3.82677 3.03833 3.61806 3.17233 3.39568 3.39471C3.17244 3.61794 3.03869 3.82609 2.92693 4.11556C2.80024 4.44189 2.72995 4.79175 2.70585 5.31377C2.67135 6.04981 2.66732 6.30704 2.66732 7.99967C2.66732 9.64934 2.67168 9.91821 2.70584 10.6854C2.7304 11.2079 2.8008 11.5589 2.92689 11.8837C3.0394 12.1734 3.17366 12.3826 3.39497 12.6039C3.61908 12.8277 3.82786 12.9619 4.11458 13.0726C4.44412 13.2 4.79432 13.2704 5.31474 13.2945C6.05078 13.3289 6.30802 13.333 8.00067 13.333C9.65033 13.333 9.9192 13.3286 10.6864 13.2945C11.2078 13.27 11.559 13.1994 11.8847 13.0734C12.1736 12.9612 12.3835 12.8265 12.6049 12.6053C12.8291 12.3809 12.963 12.1726 13.0738 11.8852C13.2009 11.5569 13.2714 11.2062 13.2955 10.6856C13.3299 9.94954 13.334 9.69227 13.334 7.99967C13.334 6.35002 13.3296 6.08115 13.2955 5.31392C13.2709 4.79238 13.2003 4.44067 13.0742 4.11513C12.9623 3.82659 12.8278 3.61724 12.6056 3.39471C12.382 3.17111 12.1744 3.03763 11.8847 2.92595C11.5587 2.79937 11.2083 2.72898 10.6865 2.70488C9.95053 2.67037 9.69326 2.66634 8.00067 2.66634ZM8.00067 1.33301C9.81173 1.33301 10.0379 1.33967 10.749 1.37301C11.4584 1.40579 11.9423 1.51801 12.3673 1.68301C12.8067 1.85245 13.1779 2.08134 13.5484 2.45189C13.9184 2.82245 14.1473 3.19467 14.3173 3.63301C14.4817 4.05745 14.594 4.54189 14.6273 5.25134C14.659 5.96245 14.6673 6.18856 14.6673 7.99967C14.6673 9.81081 14.6607 10.0369 14.6273 10.748C14.5945 11.4575 14.4817 11.9413 14.3173 12.3663C14.1479 12.8058 13.9184 13.1769 13.5484 13.5475C13.1779 13.9175 12.8051 14.1463 12.3673 14.3163C11.9423 14.4808 11.4584 14.593 10.749 14.6263C10.0379 14.658 9.81173 14.6663 8.00067 14.6663C6.18954 14.6663 5.96342 14.6597 5.25232 14.6263C4.54287 14.5935 4.05954 14.4808 3.63398 14.3163C3.19509 14.1469 2.82342 13.9175 2.45287 13.5475C2.08232 13.1769 1.85398 12.8041 1.68398 12.3663C1.51898 11.9413 1.40732 11.4575 1.37398 10.748C1.34232 10.0369 1.33398 9.81081 1.33398 7.99967C1.33398 6.18856 1.34065 5.96245 1.37398 5.25134C1.40676 4.54134 1.51898 4.05801 1.68398 3.63301C1.85342 3.19412 2.08232 2.82245 2.45287 2.45189C2.82342 2.08134 3.19565 1.85301 3.63398 1.68301C4.05898 1.51801 4.54232 1.40634 5.25232 1.37301C5.96342 1.34134 6.18954 1.33301 8.00067 1.33301Z" fill="currentColor"></path>
                                                 </svg>
                                             </div>
                                             <div>Instagram</div>
+                                        </a>
+                                        <a href="https://www.youtube.com/channel/UCA1C9H8oWZomVPiV2GjEOaQ" target="_blank" class="footer-menu_link w-inline-block">
+                                            <div class="footer-social_icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 16 16" fill="none"><path d="M14.5 4.5s-.2-1.2-.7-1.7c-.7-.7-1.4-.7-1.7-.8C10.3 2 8 2 8 2s-2.3 0-4.1.1c-.3 0-1 .1-1.7.8-.5.5-.7 1.7-.7 1.7S1.4 5.8 1.4 7v1.2c0 1.2.1 2.5.1 2.5s.2 1.2.7 1.7c.7.7 1.6.7 2 .7 1.5.1 6.4.2 6.4.2s2.3 0 4.1-.2c.3-.1 1-.1 1.7-.8.5-.5.7-1.7.7-1.7s.1-1.2.1-2.5V7c0-1.2-.2-2.5-.2-2.5zM6.6 9.8V5.7l4.4 2.1-4.4 2z" fill="currentColor"></path></svg></div>
+                                            <div>YouTube</div>
                                         </a>
                                     </div>
                                 </div>
@@ -1823,12 +1888,11 @@
                         <div data-w-id="c179c474-dbf0-a107-6eba-5d7b4af74d6f" class="footer_bottom">
                             <div class="footer-bottom_element">
                                 <div class="text-color-dark">
-                                    &copy; 2026 Lumora Dental. Crafted by RapidXAI
-                                    .
+                                    &copy; 2026 Redesign Dental Clinic.
                                 </div>
                                 <div class="footer-bottom_right">
                                     <div class="text-color-dark">
-                                        &copy; 2026 Lumora Dental
+                                        &copy; 2026 Redesign Dental Clinic
                                     </div>
                                     <div class="footer-bottom_right-divider"></div>
                                     <a href="privacy.html" class="footer-menu_link w-inline-block">
@@ -1939,14 +2003,40 @@
 
     
         <script>
-            function lumoraLead(e){
+            function redesignLead(e){
                 e.preventDefault();
                 var f=e.target;
                 var name=(f.querySelector('input[name="name"]').value||'').trim();
                 var phone=(f.querySelector('input[name="phone"]').value||'').trim();
                 if(!name||!phone){return false;}
-                var msg=encodeURIComponent("Hi Lumora Dental, I'm "+name+". Please call me back at "+phone+" for a dental appointment.");
-                try{ window.open("https://wa.me/919307512816?text="+msg,"_blank"); }catch(_){}
+
+                // Save callback request to LocalStorage
+                const callbackRequest = {
+                    id: "APT-" + Date.now(),
+                    name: name,
+                    phone: phone,
+                    email: "N/A",
+                    date: new Date().toISOString().split('T')[0],
+                    time: "Anytime (Callback)",
+                    service: "Callback Request",
+                    notes: "Requested a callback from landing page.",
+                    status: "Pending",
+                    createdAt: new Date().toISOString()
+                };
+
+                let appointments = [];
+                try {
+                    appointments = JSON.parse(localStorage.getItem("redesign_appointments")) || [];
+                } catch (_) {
+                    appointments = [];
+                }
+                appointments.push(callbackRequest);
+                localStorage.setItem("redesign_appointments", JSON.stringify(appointments));
+                // Notify admin panel in real time (same browser)
+                window.dispatchEvent(new StorageEvent('storage', { key: 'redesign_appointments', newValue: JSON.stringify(appointments) }));
+
+                var msg=encodeURIComponent("Hi Redesign Dental Clinic, I'm "+name+". Please call me back at "+phone+" for a dental appointment.");
+                try{ window.open("https://wa.me/917386256486?text="+msg,"_blank"); }catch(_){}
                 var card=f.closest('.lead-form_card');
                 if(card){
                     f.style.display='none';
@@ -1978,7 +2068,7 @@
 /* Lumora image guard: any failed/empty image -> on-brand gradient SVG so nothing ever looks broken. */
 (function(){
   function ph(label){
-    var t=(label||'Lumora Dental').replace(/[<>&]/g,'').slice(0,22);
+    var t=(label||'Redesign Dental Clinic').replace(/[<>&]/g,'').slice(0,22);
     var svg='<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">'
      +'<defs><linearGradient id="lg" x1="0" y1="0" x2="1280" y2="720" gradientUnits="userSpaceOnUse">'
      +'<stop offset="0" stop-color="#24a3b1"/><stop offset="1" stop-color="#011f23"/></linearGradient></defs>'
@@ -1994,5 +2084,198 @@
   document.querySelectorAll('img').forEach(bind);
 })();
 </script>
+<script src="assets/js/booking-handler.js"></script>
+
+<!-- GOOGLE MAPS EMBED - Contact/Footer area -->
+<div style="padding: 40px 24px 0; max-width:900px; margin:0 auto" id="clinic-map">
+  <div style="position:relative; padding-bottom:45%; height:0; overflow:hidden; border-radius:12px; box-shadow:0 4px 20px rgba(0,0,0,0.1); margin-top:24px;">
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3806.8!2d78.4504535!3d17.4142173!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb9738269fa385%3A0x6fc7c9866d68f75d!2sRedesign%20Clinics!5e0!3m2!1sen!2sin!4v1"
+      style="position:absolute; top:0; left:0; width:100%; height:100%; border:0;"
+      allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+      title="Redesign Dental Clinic Location">
+    </iframe>
+  </div>
+</div>
+
+<!-- WHATSAPP FLOATING BUTTON -->
+<style>
+  @keyframes whatsapp-pulse {
+    0% { box-shadow: 0 0 0 0 rgba(37,211,102,0.6); }
+    70% { box-shadow: 0 0 0 14px rgba(37,211,102,0); }
+    100% { box-shadow: 0 0 0 0 rgba(37,211,102,0); }
+  }
+  .wa-float {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .wa-float__tooltip {
+    background: #1a1a1a;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 50px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(8px);
+    transition: all 0.25s ease;
+  }
+  .wa-float:hover .wa-float__tooltip {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  .wa-float__btn {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: #25D366;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    animation: whatsapp-pulse 2s infinite;
+    flex-shrink: 0;
+  }
+  .wa-float__btn svg { width: 32px; height: 32px; }
+</style>
+<div class="wa-float">
+  <span class="wa-float__tooltip">Chat with us</span>
+  <a href="https://wa.me/917386256486" target="_blank" rel="noopener noreferrer"
+     class="wa-float__btn" aria-label="Chat with Redesign Dental Clinic on WhatsApp">
+    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" fill="white"/>
+      <path d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.977-1.404A9.96 9.96 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm0 18a7.946 7.946 0 01-4.274-1.243l-.306-.183-3.179.897.896-3.086-.2-.317A7.962 7.962 0 014 12c0-4.418 3.582-8 8-8s8 3.582 8 8-3.582 8-8 8z" fill="white"/>
+    </svg>
+  </a>
+</div>
+
+<!-- BEFORE/AFTER SMILE GALLERY SECTION -->
+<!-- Replace with actual clinic before/after photos -->
+<section id="smile-transformations" style="background:#f8f9f6; padding:80px 24px">
+  <div style="max-width:1200px; margin:0 auto">
+    <div style="text-align:center; margin-bottom:48px">
+      <div style="display:inline-flex; align-items:center; gap:8px; background:rgba(65,83,77,0.08); border:1px solid rgba(65,83,77,0.15); border-radius:50px; padding:6px 18px; margin-bottom:16px">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M12 5.45455H7.31455L10.6255 2.14364L9.85636 1.37455L6.54545 4.68545V0H5.45455V4.68545L2.14364 1.37455L1.37455 2.14364L4.68545 5.45455H0V6.54545H4.68545L1.37455 9.85636L2.14364 10.6255L5.45455 7.31455V12H6.54545V7.31455L9.85636 10.6255L10.6255 9.85636L7.31455 6.54545H12V5.45455Z" fill="#41534D"/></svg>
+        <span style="font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:#41534D">Transformations</span>
+      </div>
+      <h2 style="font-size:clamp(28px,4vw,44px); font-weight:700; color:#1a1a1a; line-height:1.2">Smile <span style="color:#41534D">Transformations</span></h2>
+      <p style="color:#666; font-size:16px; margin-top:12px">Drag the handle to reveal the stunning before &amp; after results</p>
+    </div>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:28px">
+      <!-- Slider 1: Full Mouth Reconstruction -->
+      <div class="ba-slider-wrap" style="border-radius:16px; overflow:hidden; box-shadow:0 8px 32px rgba(0,0,0,0.1); position:relative; user-select:none; touch-action:pan-y">
+        <div class="ba-after" style="position:relative; width:100%; display:block">
+          <img src="assets/img/before-after-1-after.jpg" alt="After full mouth reconstruction" loading="lazy" style="width:100%; display:block; object-fit:cover; aspect-ratio:4/3">
+          <span style="position:absolute;top:12px;right:14px;background:#41534D;color:#fff;font-size:11px;font-weight:700;padding:4px 12px;border-radius:50px;letter-spacing:.05em">After</span>
+        </div>
+        <div class="ba-before" style="position:absolute;top:0;left:0;width:50%;height:100%;overflow:hidden; pointer-events:none">
+          <img src="assets/img/before-after-1-before.jpg" alt="Before full mouth reconstruction" loading="lazy" style="width:800px; max-width:none; height:100%; object-fit:cover; object-position:left">
+          <span style="position:absolute;top:12px;left:14px;background:rgba(0,0,0,0.55);color:#fff;font-size:11px;font-weight:700;padding:4px 12px;border-radius:50px;letter-spacing:.05em">Before</span>
+        </div>
+        <div class="ba-handle" style="position:absolute;top:0;left:50%;height:100%;width:44px;transform:translateX(-50%);cursor:ew-resize;display:flex;align-items:center;justify-content:center;z-index:10">
+          <div style="width:3px;height:100%;background:#fff;box-shadow:0 0 8px rgba(0,0,0,0.3)"></div>
+          <div style="position:absolute;width:44px;height:44px;border-radius:50%;background:#fff;box-shadow:0 2px 16px rgba(0,0,0,0.2);display:flex;align-items:center;justify-content:center">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M7 5L2 10L7 15M13 5L18 10L13 15" stroke="#41534D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+        </div>
+      </div>
+      <!-- Slider 2: Smile Makeover -->
+      <div class="ba-slider-wrap" style="border-radius:16px; overflow:hidden; box-shadow:0 8px 32px rgba(0,0,0,0.1); position:relative; user-select:none; touch-action:pan-y">
+        <div class="ba-after" style="position:relative; width:100%; display:block">
+          <img src="assets/img/before-after-2-after.jpg" alt="After smile makeover" loading="lazy" style="width:100%; display:block; object-fit:cover; aspect-ratio:4/3">
+          <span style="position:absolute;top:12px;right:14px;background:#41534D;color:#fff;font-size:11px;font-weight:700;padding:4px 12px;border-radius:50px;letter-spacing:.05em">After</span>
+        </div>
+        <div class="ba-before" style="position:absolute;top:0;left:0;width:50%;height:100%;overflow:hidden; pointer-events:none">
+          <img src="assets/img/before-after-2-before.jpg" alt="Before smile makeover" loading="lazy" style="width:800px; max-width:none; height:100%; object-fit:cover; object-position:left">
+          <span style="position:absolute;top:12px;left:14px;background:rgba(0,0,0,0.55);color:#fff;font-size:11px;font-weight:700;padding:4px 12px;border-radius:50px;letter-spacing:.05em">Before</span>
+        </div>
+        <div class="ba-handle" style="position:absolute;top:0;left:50%;height:100%;width:44px;transform:translateX(-50%);cursor:ew-resize;display:flex;align-items:center;justify-content:center;z-index:10">
+          <div style="width:3px;height:100%;background:#fff;box-shadow:0 0 8px rgba(0,0,0,0.3)"></div>
+          <div style="position:absolute;width:44px;height:44px;border-radius:50%;background:#fff;box-shadow:0 2px 16px rgba(0,0,0,0.2);display:flex;align-items:center;justify-content:center">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M7 5L2 10L7 15M13 5L18 10L13 15" stroke="#41534D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+        </div>
+      </div>
+      <!-- Slider 3: Dental Implants -->
+      <div class="ba-slider-wrap" style="border-radius:16px; overflow:hidden; box-shadow:0 8px 32px rgba(0,0,0,0.1); position:relative; user-select:none; touch-action:pan-y">
+        <div class="ba-after" style="position:relative; width:100%; display:block">
+          <img src="assets/img/before-after-1-after.jpg" alt="After dental implants" loading="lazy" style="width:100%; display:block; object-fit:cover; aspect-ratio:4/3">
+          <span style="position:absolute;top:12px;right:14px;background:#41534D;color:#fff;font-size:11px;font-weight:700;padding:4px 12px;border-radius:50px;letter-spacing:.05em">After</span>
+        </div>
+        <div class="ba-before" style="position:absolute;top:0;left:0;width:50%;height:100%;overflow:hidden; pointer-events:none">
+          <img src="assets/img/before-after-2-before.jpg" alt="Before dental implants" loading="lazy" style="width:800px; max-width:none; height:100%; object-fit:cover; object-position:left">
+          <span style="position:absolute;top:12px;left:14px;background:rgba(0,0,0,0.55);color:#fff;font-size:11px;font-weight:700;padding:4px 12px;border-radius:50px;letter-spacing:.05em">Before</span>
+        </div>
+        <div class="ba-handle" style="position:absolute;top:0;left:50%;height:100%;width:44px;transform:translateX(-50%);cursor:ew-resize;display:flex;align-items:center;justify-content:center;z-index:10">
+          <div style="width:3px;height:100%;background:#fff;box-shadow:0 0 8px rgba(0,0,0,0.3)"></div>
+          <div style="position:absolute;width:44px;height:44px;border-radius:50%;background:#fff;box-shadow:0 2px 16px rgba(0,0,0,0.2);display:flex;align-items:center;justify-content:center">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M7 5L2 10L7 15M13 5L18 10L13 15" stroke="#41534D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<script>
+/* ── BEFORE/AFTER SLIDER JS ── */
+(function(){
+  function initSlider(wrap) {
+    var before = wrap.querySelector('.ba-before');
+    var handle = wrap.querySelector('.ba-handle');
+    var dragging = false;
+    function setPos(x) {
+      var rect = wrap.getBoundingClientRect();
+      var pct = Math.min(Math.max((x - rect.left) / rect.width * 100, 2), 98);
+      before.style.width = pct + '%';
+      handle.style.left = pct + '%';
+    }
+    handle.addEventListener('mousedown', function(e){ dragging=true; e.preventDefault(); });
+    document.addEventListener('mouseup', function(){ dragging=false; });
+    document.addEventListener('mousemove', function(e){ if(dragging) setPos(e.clientX); });
+    handle.addEventListener('touchstart', function(e){ dragging=true; }, {passive:true});
+    document.addEventListener('touchend', function(){ dragging=false; });
+    document.addEventListener('touchmove', function(e){ if(dragging && e.touches[0]) setPos(e.touches[0].clientX); }, {passive:true});
+  }
+  document.querySelectorAll('.ba-slider-wrap').forEach(initSlider);
+})();
+</script>
+
+    <!-- Floating Instagram Button -->
+    <a href="https://www.instagram.com/redesign.dental.clinics/" target="_blank" rel="noopener noreferrer"
+       id="float-instagram"
+       aria-label="Follow us on Instagram"
+       style="
+         position:fixed;
+         bottom:90px;
+         right:24px;
+         width:52px;
+         height:52px;
+         border-radius:50%;
+         background:linear-gradient(135deg,#f09433 0%,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888 100%);
+         display:flex;
+         align-items:center;
+         justify-content:center;
+         box-shadow:0 4px 20px rgba(220,39,67,0.45);
+         z-index:99998;
+         transition:transform 0.25s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.25s ease;
+         text-decoration:none;
+       "
+       onmouseover="this.style.transform='scale(1.15)';this.style.boxShadow='0 8px 28px rgba(220,39,67,0.6)'"
+       onmouseout="this.style.transform='scale(1)';this.style.boxShadow='0 4px 20px rgba(220,39,67,0.45)'">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="white">
+          <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+        </svg>
+    </a>
+
 </body>
 </html>

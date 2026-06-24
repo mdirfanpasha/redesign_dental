@@ -1,0 +1,1530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin Dashboard | Redesign Dental Clinic</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+
+  <!-- SUPABASE SDK -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script>
+    // ─── SUPABASE CONFIG ───────────────────────────────────────
+    // 1. Go to https://supabase.com → create a free project
+    // 2. Project Settings → API → copy Project URL and anon key
+    // 3. Paste them below
+    // 4. Run this SQL in Supabase SQL Editor:
+    //
+    //    create table appointments (
+    //      id uuid primary key default gen_random_uuid(),
+    //      name text, phone text, email text,
+    //      date text, time text, service text,
+    //      message text, notes text, status text default 'pending',
+    //      created_at timestamptz default now()
+    //    );
+    //    alter table appointments enable row level security;
+    //    create policy "public insert" on appointments for insert with check (true);
+    //    create policy "admin all" on appointments for all using (auth.role() = 'authenticated');
+    // ──────────────────────────────────────────────────────────
+    const SUPABASE_URL      = 'https://yuscpiwmmcbajvdslxzr.supabase.co';
+    const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inl1c2NwaXdtbWNiYWp2ZHNseHpyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE5MzYwMzYsImV4cCI6MjA5NzUxMjAzNn0.ruYM81IB08w7N5ZDfiu9fjzuZzcl0jloHxU4xF5pwHc';
+    window._supabase = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  </script>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --primary:     #41534D;
+      --primary-lt:  #5a7068;
+      --accent:      #C5A880;
+      --accent-dk:   #a8895e;
+      --bg:          #0f1410;
+      --bg-card:     #161d17;
+      --bg-surface:  #1e2820;
+      --bg-hover:    #243027;
+      --border:      rgba(255,255,255,0.07);
+      --border-lt:   rgba(255,255,255,0.12);
+      --text:        #e8ede9;
+      --text-muted:  #8a9e8d;
+      --text-dim:    #5a6e5d;
+      --green:       #4caf80;
+      --green-bg:    rgba(76,175,128,0.12);
+      --orange:      #f0a050;
+      --orange-bg:   rgba(240,160,80,0.12);
+      --red:         #e05555;
+      --red-bg:      rgba(224,85,85,0.12);
+      --blue:        #5b9cf6;
+      --blue-bg:     rgba(91,156,246,0.12);
+      --radius:      14px;
+      --radius-sm:   8px;
+      --shadow:      0 8px 32px rgba(0,0,0,0.4);
+      --shadow-sm:   0 2px 12px rgba(0,0,0,0.25);
+      --font:        'Inter', sans-serif;
+      --font-h:      'Montserrat', sans-serif;
+      --transition:  0.2s cubic-bezier(0.25,0.8,0.25,1);
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── HEADER ── */
+    .admin-header {
+      background: linear-gradient(135deg, var(--primary) 0%, #2a3c34 100%);
+      border-bottom: 1px solid rgba(197,168,128,0.2);
+      padding: 0 40px;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.4);
+    }
+
+    .header-left { display: flex; align-items: center; gap: 16px; }
+
+    .admin-logo {
+      font-family: var(--font-h);
+      font-size: 18px;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #fff;
+      text-decoration: none;
+    }
+    .admin-logo span { color: var(--accent); }
+
+    .live-badge {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--green-bg);
+      border: 1px solid rgba(76,175,128,0.3);
+      color: var(--green);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 50px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .live-dot {
+      width: 7px; height: 7px;
+      background: var(--green);
+      border-radius: 50%;
+      animation: pulse 1.8s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%,100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.7); }
+    }
+
+    .header-right { display: flex; align-items: center; gap: 12px; }
+
+    .btn-header {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 18px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      text-decoration: none;
+      border: none;
+    }
+    .btn-outline {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      color: #fff;
+    }
+    .btn-outline:hover { background: rgba(255,255,255,0.15); }
+    .btn-accent {
+      background: var(--accent);
+      color: #1a1008;
+      font-weight: 700;
+    }
+    .btn-accent:hover { background: var(--accent-dk); }
+
+    /* ── LAYOUT ── */
+    .admin-body { max-width: 1340px; margin: 0 auto; padding: 36px 28px 60px; }
+
+    /* ── STATS GRID ── */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    /* ── DATE DISPLAY ── */
+    .header-date {
+      font-size: 12px;
+      color: rgba(255,255,255,0.55);
+      font-weight: 500;
+      border-left: 1px solid rgba(255,255,255,0.2);
+      padding-left: 16px;
+      margin-left: 4px;
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 20px;
+      position: relative;
+      overflow: hidden;
+      transition: var(--transition);
+    }
+    .stat-card:hover { border-color: var(--border-lt); transform: translateY(-2px); }
+    .stat-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--accent);
+      opacity: 0;
+      transition: var(--transition);
+    }
+    .stat-card:hover::before { opacity: 1; }
+
+    .stat-card.is-green::before { background: var(--green); }
+    .stat-card.is-orange::before { background: var(--orange); }
+    .stat-card.is-blue::before { background: var(--blue); }
+    .stat-card.is-red::before { background: var(--red); }
+
+    .stat-icon-wrap {
+      width: 44px; height: 44px;
+      border-radius: 10px;
+      background: rgba(197,168,128,0.1);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+    .stat-card.is-green .stat-icon-wrap { background: var(--green-bg); color: var(--green); }
+    .stat-card.is-orange .stat-icon-wrap { background: var(--orange-bg); color: var(--orange); }
+    .stat-card.is-blue .stat-icon-wrap { background: var(--blue-bg); color: var(--blue); }
+    .stat-card.is-red .stat-icon-wrap { background: var(--red-bg); color: var(--red); }
+
+    .stat-number {
+      font-size: 34px;
+      font-weight: 800;
+      font-family: var(--font-h);
+      line-height: 1;
+      margin-bottom: 4px;
+      transition: all 0.4s ease;
+    }
+    .stat-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* ── TABS ── */
+    .tabs-header {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 20px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 6px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 12px 20px;
+      border-radius: 10px;
+      border: none;
+      background: none;
+      color: var(--text-muted);
+      font-family: var(--font);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      position: relative;
+    }
+    .tab-btn:hover { color: var(--text); background: var(--bg-hover); }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+    .tab-btn.active.is-call { background: var(--blue); color: #fff; }
+
+    .tab-count {
+      min-width: 22px;
+      height: 22px;
+      padding: 0 6px;
+      border-radius: 50px;
+      background: rgba(255,255,255,0.15);
+      font-size: 11px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ── SECTION PANEL ── */
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* ── CONTROLS ── */
+    .controls-bar {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 220px;
+    }
+    .search-wrap i {
+      position: absolute;
+      left: 14px; top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+    .search-input {
+      width: 100%;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 14px;
+      padding: 10px 14px 10px 38px;
+      transition: var(--transition);
+    }
+    .search-input:focus {
+      outline: none;
+      border-color: var(--primary-lt);
+      background: var(--bg-card);
+    }
+    .search-input::placeholder { color: var(--text-dim); }
+
+    .filter-select {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 14px;
+      padding: 10px 14px;
+      cursor: pointer;
+      transition: var(--transition);
+      min-width: 170px;
+    }
+    .filter-select:focus { outline: none; border-color: var(--primary-lt); }
+    .filter-select option { background: #1e2820; }
+
+    .btn-sm {
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      border: none;
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+    .btn-export-sm {
+      background: rgba(197,168,128,0.12);
+      color: var(--accent);
+      border: 1px solid rgba(197,168,128,0.25);
+    }
+    .btn-export-sm:hover { background: rgba(197,168,128,0.2); }
+
+    /* ── TABLE ── */
+    .table-wrap {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    thead th {
+      background: var(--bg-surface);
+      color: var(--text-muted);
+      font-family: var(--font);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    tbody td {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      font-size: 13.5px;
+      vertical-align: middle;
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr { transition: var(--transition); }
+    tbody tr:hover td { background: var(--bg-hover); }
+    tbody tr.new-row td { animation: fadeInRow 0.5s ease; }
+    @keyframes fadeInRow {
+      from { background: rgba(197,168,128,0.08); }
+      to { background: transparent; }
+    }
+
+    .client-name {
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
+      font-size: 14px;
+    }
+    .client-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 3px;
+    }
+    .client-meta i { width: 12px; color: var(--text-dim); }
+
+    .service-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(65,83,77,0.35);
+      color: #a8c5b0;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 50px;
+      border: 1px solid rgba(65,83,77,0.5);
+    }
+    .service-badge.is-callback {
+      background: var(--blue-bg);
+      color: var(--blue);
+      border-color: rgba(91,156,246,0.3);
+    }
+
+    .schedule-date {
+      font-weight: 600;
+      color: var(--text);
+      font-size: 13px;
+    }
+    .schedule-time {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 12px;
+      border-radius: 50px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+    .status-pill.pending { background: var(--orange-bg); color: var(--orange); border: 1px solid rgba(240,160,80,0.3); }
+    .status-pill.completed { background: var(--green-bg); color: var(--green); border: 1px solid rgba(76,175,128,0.3); }
+
+    .actions-group { display: flex; gap: 8px; }
+    .act-btn {
+      width: 32px; height: 32px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: none;
+      color: var(--text-muted);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      transition: var(--transition);
+      font-size: 13px;
+    }
+    .act-btn:hover { transform: scale(1.1); }
+    .act-btn.check:hover { background: var(--green-bg); color: var(--green); border-color: rgba(76,175,128,0.4); }
+    .act-btn.whatsapp:hover { background: rgba(37,211,102,0.1); color: #25d366; border-color: rgba(37,211,102,0.3); }
+    .act-btn.trash:hover { background: var(--red-bg); color: var(--red); border-color: rgba(224,85,85,0.4); }
+
+    /* ── EMPTY STATE ── */
+    .empty-state {
+      text-align: center;
+      padding: 70px 40px;
+      color: var(--text-muted);
+    }
+    .empty-state-icon {
+      width: 80px; height: 80px;
+      background: var(--bg-surface);
+      border: 2px dashed var(--border-lt);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 32px;
+      color: var(--text-dim);
+      margin: 0 auto 20px;
+    }
+    .empty-state h3 { font-size: 18px; color: var(--text); margin-bottom: 8px; }
+    .empty-state p { font-size: 14px; color: var(--text-muted); }
+
+    /* ── TOAST ── */
+    .toast-container {
+      position: fixed;
+      top: 80px;
+      right: 24px;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      pointer-events: none;
+    }
+    .toast {
+      background: var(--bg-card);
+      border: 1px solid var(--border-lt);
+      border-left: 4px solid var(--green);
+      border-radius: var(--radius-sm);
+      padding: 14px 18px;
+      min-width: 300px;
+      max-width: 380px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      animation: slideInRight 0.35s cubic-bezier(0.25,0.8,0.25,1);
+      pointer-events: auto;
+    }
+    .toast.call-toast { border-left-color: var(--blue); }
+    @keyframes slideInRight {
+      from { transform: translateX(120%); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+    @keyframes slideOutRight {
+      from { transform: translateX(0); opacity: 1; }
+      to { transform: translateX(120%); opacity: 0; }
+    }
+    .toast-icon { font-size: 20px; color: var(--green); margin-top: 1px; flex-shrink: 0; }
+    .toast.call-toast .toast-icon { color: var(--blue); }
+    .toast-body .toast-title { font-weight: 700; font-size: 14px; color: var(--text); }
+    .toast-body .toast-sub { font-size: 12px; color: var(--text-muted); margin-top: 3px; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1200px) {
+      .stats-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 768px) {
+      .admin-header { padding: 0 20px; }
+      .admin-body { padding: 20px 16px 40px; }
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+      .controls-bar { flex-direction: column; align-items: stretch; }
+      .search-wrap { min-width: unset; }
+      table { display: block; overflow-x: auto; }
+      .tab-btn { padding: 10px 12px; font-size: 13px; }
+    }
+    @media (max-width: 480px) {
+      .stats-grid { grid-template-columns: 1fr; }
+    }
+    /* ── LOGIN SCREEN ── */
+    .admin-login-overlay {
+      position: fixed;
+      inset: 0;
+      background: var(--bg);
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .admin-login-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-lt);
+      border-radius: var(--radius);
+      padding: 40px 36px;
+      width: 100%;
+      max-width: 420px;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+    .admin-login-logo {
+      font-family: var(--font-h);
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+    .admin-login-logo span { color: var(--accent); }
+    .admin-login-sub { font-size: 13px; color: var(--text-muted); margin-bottom: 28px; }
+    .admin-login-field {
+      text-align: left;
+      margin-bottom: 16px;
+    }
+    .admin-login-field label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    .admin-login-input {
+      width: 100%;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 14px;
+      padding: 11px 14px;
+      transition: var(--transition);
+    }
+    .admin-login-input:focus { outline: none; border-color: var(--primary-lt); }
+    .admin-login-pw-wrap { position: relative; }
+    .admin-login-pw-toggle {
+      position: absolute;
+      right: 12px; top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+    .admin-login-btn {
+      width: 100%;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius-sm);
+      font-family: var(--font);
+      font-size: 14px;
+      font-weight: 700;
+      padding: 12px;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: var(--transition);
+      text-transform: uppercase;
+      letter-spacing: .04em;
+    }
+    .admin-login-btn:hover { background: var(--primary-lt); }
+    .admin-login-err {
+      margin-top: 14px;
+      font-size: 13px;
+      color: var(--red);
+      background: var(--red-bg);
+      border: 1px solid rgba(224,85,85,0.25);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      display: none;
+    }
+    /* ── FIREBASE STATUS PILL ── */
+    .fb-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--blue-bg);
+      border: 1px solid rgba(91,156,246,0.3);
+      color: var(--blue);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 50px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-left: 8px;
+    }
+    /* Confirmed status pill */
+    .status-pill.confirmed { background: var(--green-bg); color: var(--green); border: 1px solid rgba(76,175,128,0.3); }
+    .status-pill.cancelled { background: var(--red-bg); color: var(--red); border: 1px solid rgba(224,85,85,0.3); }
+
+  </style>
+</head>
+<body>
+
+  <!-- ════════════════════════════════════════════ -->
+  <!-- LOGIN SCREEN (shown when not authenticated) -->
+  <!-- ════════════════════════════════════════════ -->
+  <div class="admin-login-overlay" id="loginOverlay">
+    <div class="admin-login-card">
+      <div class="admin-login-logo">Redesign<span>Dental</span></div>
+      <div class="admin-login-sub">Admin Portal — Secure Access</div>
+      <div class="admin-login-field">
+        <label for="login-email">Email Address</label>
+        <input type="email" id="login-email" class="admin-login-input" placeholder="admin@redesigndental.com" autocomplete="username">
+      </div>
+      <div class="admin-login-field">
+        <label for="login-password">Password</label>
+        <div class="admin-login-pw-wrap">
+          <input type="password" id="login-password" class="admin-login-input" placeholder="••••••••" autocomplete="current-password" style="padding-right:42px">
+          <button class="admin-login-pw-toggle" type="button" id="pwToggle" aria-label="Show/hide password">
+            <i class="fa-solid fa-eye" id="pwToggleIcon"></i>
+          </button>
+        </div>
+      </div>
+      <button class="admin-login-btn" id="loginBtn">Login <i class="fa-solid fa-arrow-right-to-bracket"></i></button>
+      <div class="admin-login-err" id="loginErr">Invalid email or password. Please try again.</div>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════════ -->
+  <!-- DASHBOARD (hidden until authenticated)       -->
+  <!-- ════════════════════════════════════════════ -->
+  <div id="dashboardWrap" style="display:none">
+
+  <!-- TOAST CONTAINER -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- HEADER -->
+  <header class="admin-header">
+    <div class="header-left">
+      <a href="index.html" class="admin-logo">Redesign<span>Dental</span></a>
+      <div class="live-badge" id="liveBadge">
+        <div class="live-dot"></div> Live
+      </div>
+      <span class="fb-status-pill" id="fbStatusPill" style="display:none">
+        <i class="fa-solid fa-database"></i> Supabase
+      </span>
+      <span class="header-date" id="headerDate"></span>
+    </div>
+    <div class="header-right">
+      <button class="btn-sm btn-export-sm" onclick="exportAll()">
+        <i class="fa-solid fa-file-csv"></i> Export All CSV
+      </button>
+      <a href="index.html" class="btn-header btn-outline">
+        <i class="fa-solid fa-arrow-left"></i> Back to Site
+      </a>
+      <button class="btn-header btn-outline" id="logoutBtn" onclick="handleLogout()" style="display:none">
+        <i class="fa-solid fa-right-from-bracket"></i> Logout
+      </button>
+    </div>
+  </header>
+
+  <!-- BODY -->
+  <div class="admin-body">
+
+    <!-- STATS -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon-wrap"><i class="fa-solid fa-calendar-check"></i></div>
+        <div class="stat-number" id="stat-appointments">0</div>
+        <div class="stat-label">Appointments</div>
+      </div>
+      <div class="stat-card is-blue">
+        <div class="stat-icon-wrap"><i class="fa-solid fa-phone-volume"></i></div>
+        <div class="stat-number" id="stat-callbacks">0</div>
+        <div class="stat-label">Callback Requests</div>
+      </div>
+      <div class="stat-card is-orange">
+        <div class="stat-icon-wrap"><i class="fa-solid fa-clock-rotate-left"></i></div>
+        <div class="stat-number" id="stat-pending">0</div>
+        <div class="stat-label">Pending</div>
+      </div>
+      <div class="stat-card is-green">
+        <div class="stat-icon-wrap"><i class="fa-solid fa-circle-check"></i></div>
+        <div class="stat-number" id="stat-completed">0</div>
+        <div class="stat-label">Completed</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon-wrap"><i class="fa-solid fa-users"></i></div>
+        <div class="stat-number" id="stat-total">0</div>
+        <div class="stat-label">Total Requests</div>
+      </div>
+      <div class="stat-card is-red">
+        <div class="stat-icon-wrap"><i class="fa-solid fa-calendar-day"></i></div>
+        <div class="stat-number" id="stat-today">0</div>
+        <div class="stat-label">Today</div>
+      </div>
+    </div>
+
+    <!-- TABS -->
+    <div class="tabs-header">
+      <button class="tab-btn active" id="tab-appointments" onclick="switchTab('appointments')">
+        <i class="fa-solid fa-calendar-days"></i>
+        Appointment Bookings
+        <span class="tab-count" id="tab-count-appointments">0</span>
+      </button>
+      <button class="tab-btn is-call" id="tab-callbacks" onclick="switchTab('callbacks')">
+        <i class="fa-solid fa-phone-volume"></i>
+        Callback Requests
+        <span class="tab-count" id="tab-count-callbacks">0</span>
+      </button>
+    </div>
+
+    <!-- ── APPOINTMENTS PANEL ── -->
+    <div class="tab-panel active" id="panel-appointments">
+      <div class="controls-bar">
+        <div class="search-wrap">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="apt-search" class="search-input" placeholder="Search patient, phone, email…" oninput="renderAppointments()">
+        </div>
+        <select id="apt-service" class="filter-select" onchange="renderAppointments()">
+          <option value="">All Services</option>
+          <option value="Dental Implants">Dental Implants</option>
+          <option value="Root Canal">Root Canal Treatment</option>
+          <option value="Teeth Whitening">Teeth Whitening</option>
+          <option value="Braces">Braces &amp; Orthodontics</option>
+          <option value="Cosmetic">Cosmetic Dentistry</option>
+          <option value="Laser">Laser Dentistry</option>
+          <option value="Extraction">Surgical Tooth Extraction</option>
+          <option value="Crowns">Crowns &amp; Bridges</option>
+          <option value="Dentures">Dentures</option>
+          <option value="Smile Makeovers">Smile Makeovers</option>
+          <option value="General Consultation">General Consultation</option>
+        </select>
+        <select id="apt-status" class="filter-select" onchange="renderAppointments()">
+          <option value="">All Statuses</option>
+          <option value="Pending">Pending</option>
+          <option value="Completed">Completed</option>
+        </select>
+        <button class="btn-sm btn-export-sm" onclick="exportSection('appointments')">
+          <i class="fa-solid fa-download"></i> Export
+        </button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Patient Info</th>
+              <th>Service</th>
+              <th>Scheduled</th>
+              <th>Status</th>
+              <th>Notes</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="apt-list"></tbody>
+        </table>
+        <div class="empty-state" id="apt-empty" style="display:none">
+          <div class="empty-state-icon"><i class="fa-regular fa-calendar-xmark"></i></div>
+          <h3>No Appointments Yet</h3>
+          <p>Bookings made via the website will appear here instantly.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── CALLBACKS PANEL ── -->
+    <div class="tab-panel" id="panel-callbacks">
+      <div class="controls-bar">
+        <div class="search-wrap">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="cb-search" class="search-input" placeholder="Search patient or phone…" oninput="renderCallbacks()">
+        </div>
+        <select id="cb-status" class="filter-select" onchange="renderCallbacks()">
+          <option value="">All Statuses</option>
+          <option value="Pending">Pending</option>
+          <option value="Completed">Completed</option>
+        </select>
+        <button class="btn-sm btn-export-sm" onclick="exportSection('callbacks')">
+          <i class="fa-solid fa-download"></i> Export
+        </button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Patient Info</th>
+              <th>Request Type</th>
+              <th>Received At</th>
+              <th>Status</th>
+              <th>Notes</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="cb-list"></tbody>
+        </table>
+        <div class="empty-state" id="cb-empty" style="display:none">
+          <div class="empty-state-icon"><i class="fa-solid fa-phone-slash"></i></div>
+          <h3>No Callback Requests Yet</h3>
+          <p>Callback requests from the lead forms will appear here instantly.</p>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /admin-body -->
+
+  </div><!-- /dashboardWrap -->
+
+  <script>
+    // ─────────────────────────────────────────────────────
+    // DATA MODEL (localStorage fallback + Firestore primary)
+    // ─────────────────────────────────────────────────────
+    const STORAGE_KEY = 'redesign_appointments';
+    let allData = [];          // full list from localStorage
+    let lastCount = -1;        // for change detection
+    let knownIds = new Set();  // track which IDs we've already seen
+    let firestoreActive = false;
+
+    function loadData() {
+      try {
+        allData = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+      } catch (_) {
+        allData = [];
+      }
+      allData.sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
+    }
+
+    // Appointments = everything that is NOT a Callback Request
+    function getAppointments() {
+      return allData.filter(a => a.service !== 'Callback Request');
+    }
+
+    // Callbacks = only Callback Request service
+    function getCallbacks() {
+      return allData.filter(a => a.service === 'Callback Request');
+    }
+
+    // ─────────────────────────────────────────────────────
+    // REAL-TIME AUTO-UPDATE (localStorage)
+    // ─────────────────────────────────────────────────────
+    function refresh(silent = false) {
+      loadData();
+
+      // Detect new entries and show toast
+      if (!silent) {
+        const newEntries = allData.filter(a => !knownIds.has(a.id));
+        newEntries.forEach(a => {
+          showToast(a);
+          knownIds.add(a.id);
+        });
+      } else {
+        allData.forEach(a => knownIds.add(a.id));
+      }
+
+      updateStats();
+      renderAppointments();
+      renderCallbacks();
+    }
+
+    // Listen for changes from other tabs/windows
+    window.addEventListener('storage', (e) => {
+      if (e.key === STORAGE_KEY) {
+        refresh(false);
+      }
+    });
+
+    // Polling fallback every 3 seconds (catches same-tab updates)
+    setInterval(() => {
+      if (firestoreActive) return; // skip localStorage polling if Firestore is active
+      const raw = localStorage.getItem(STORAGE_KEY);
+      let current = [];
+      try { current = JSON.parse(raw) || []; } catch (_) {}
+      if (current.length !== lastCount) {
+        lastCount = current.length;
+        refresh(false);
+      }
+    }, 3000);
+
+    // ─────────────────────────────────────────────────────
+    // STATS
+    // ─────────────────────────────────────────────────────
+    function animateStat(id, value) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const current = parseInt(el.textContent) || 0;
+      if (current === value) return;
+      el.style.transform = 'scale(1.3)';
+      el.style.color = '#C5A880';
+      setTimeout(() => {
+        el.textContent = value;
+        el.style.transform = 'scale(1)';
+        el.style.color = '';
+        el.style.transition = 'all 0.3s ease';
+      }, 150);
+    }
+
+    function updateStats() {
+      const apts = getAppointments();
+      const cbs  = getCallbacks();
+      const todayStr = new Date().toISOString().slice(0,10);
+      const pending   = allData.filter(a => (a.status || '').toLowerCase() === 'pending').length;
+      const completed = allData.filter(a => (a.status || '').toLowerCase() === 'completed' || (a.status || '').toLowerCase() === 'confirmed').length;
+      const todayCount = allData.filter(a => {
+        const d = a.date || (a.created_at ? a.created_at.slice(0,10) : '') || (a.createdAt ? a.createdAt.slice(0,10) : '');
+        return d === todayStr;
+      }).length;
+
+      animateStat('stat-appointments', apts.length);
+      animateStat('stat-callbacks',    cbs.length);
+      animateStat('stat-pending',      pending);
+      animateStat('stat-completed',    completed);
+      animateStat('stat-total',        allData.length);
+      animateStat('stat-today',        todayCount);
+
+      document.getElementById('tab-count-appointments').textContent = apts.length;
+      document.getElementById('tab-count-callbacks').textContent    = cbs.length;
+
+      // Set today's date in header
+      const dateEl = document.getElementById('headerDate');
+      if (dateEl) {
+        dateEl.textContent = new Date().toLocaleDateString('en-IN', { weekday:'short', day:'2-digit', month:'short', year:'numeric' });
+      }
+    }
+
+    // ─────────────────────────────────────────────────────
+    // TABS
+    // ─────────────────────────────────────────────────────
+    function switchTab(tab) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.getElementById('tab-' + tab).classList.add('active');
+      document.getElementById('panel-' + tab).classList.add('active');
+    }
+
+    // ─────────────────────────────────────────────────────
+    // RENDER APPOINTMENTS
+    // ─────────────────────────────────────────────────────
+    function renderAppointments() {
+      const search  = (document.getElementById('apt-search').value || '').toLowerCase();
+      const service = document.getElementById('apt-service').value;
+      const status  = document.getElementById('apt-status').value;
+
+      let list = getAppointments().filter(a => {
+        const matchSearch = !search ||
+          a.name.toLowerCase().includes(search) ||
+          (a.phone || '').toLowerCase().includes(search) ||
+          (a.email || '').toLowerCase().includes(search);
+        const matchService = !service || (a.service || '').toLowerCase().includes(service.toLowerCase());
+        const matchStatus  = !status  || (a.status || '').toLowerCase() === status.toLowerCase();
+        return matchSearch && matchService && matchStatus;
+      });
+
+      const tbody = document.getElementById('apt-list');
+      const empty = document.getElementById('apt-empty');
+
+      if (list.length === 0) {
+        tbody.innerHTML = '';
+        empty.style.display = 'block';
+        return;
+      }
+      empty.style.display = 'none';
+
+      tbody.innerHTML = list.map((a, idx) => {
+        const dateStr = formatDate(a.date);
+        const statusLower = (a.status || 'pending').toLowerCase();
+        return `
+          <tr class="${a._isNew ? 'new-row' : ''}">
+            <td>${idx + 1}</td>
+            <td>
+              <div class="client-name">${esc(a.name)}</div>
+              <div class="client-meta"><i class="fa-solid fa-phone"></i>${esc(a.phone)}</div>
+              ${a.email && a.email !== 'N/A' ? `<div class="client-meta"><i class="fa-solid fa-envelope"></i>${esc(a.email)}</div>` : ''}
+            </td>
+            <td><span class="service-badge">${esc(a.service)}</span></td>
+            <td>
+              <div class="schedule-date">${dateStr}</div>
+              <div class="schedule-time">${esc(a.time || '—')}</div>
+            </td>
+            <td>
+              <span class="status-pill ${statusLower}">
+                <i class="fa-solid ${statusLower === 'confirmed' ? 'fa-check' : statusLower === 'cancelled' ? 'fa-xmark' : 'fa-hourglass-half'}"></i>
+                ${esc(a.status)}
+              </span>
+            </td>
+            <td style="max-width:160px;font-size:12px;color:var(--text-muted)">${esc(a.notes || a.message || '—')}</td>
+            <td>
+              <div class="actions-group">
+                <button class="act-btn check" onclick="confirmAppointment('${a.id}')" title="Confirm">
+                  <i class="fa-solid fa-circle-check"></i>
+                </button>
+                <button class="act-btn trash" style="color:var(--orange);" onclick="cancelAppointment('${a.id}')" title="Cancel">
+                  <i class="fa-solid fa-circle-xmark"></i>
+                </button>
+                <button class="act-btn whatsapp" onclick="openWhatsApp('${a.id}')" title="Open in WhatsApp">
+                  <i class="fa-brands fa-whatsapp"></i>
+                </button>
+                <button class="act-btn trash" onclick="deleteEntry('${a.id}')" title="Delete">
+                  <i class="fa-solid fa-trash-can"></i>
+                </button>
+              </div>
+            </td>
+          </tr>`;
+      }).join('');
+    }
+
+    // ─────────────────────────────────────────────────────
+    // RENDER CALLBACKS
+    // ─────────────────────────────────────────────────────
+    function renderCallbacks() {
+      const search = (document.getElementById('cb-search').value || '').toLowerCase();
+      const status = document.getElementById('cb-status').value;
+
+      let list = getCallbacks().filter(a => {
+        const matchSearch = !search ||
+          a.name.toLowerCase().includes(search) ||
+          (a.phone || '').toLowerCase().includes(search);
+        const matchStatus = !status || (a.status || '').toLowerCase() === status.toLowerCase();
+        return matchSearch && matchStatus;
+      });
+
+      const tbody = document.getElementById('cb-list');
+      const empty = document.getElementById('cb-empty');
+
+      if (list.length === 0) {
+        tbody.innerHTML = '';
+        empty.style.display = 'block';
+        return;
+      }
+      empty.style.display = 'none';
+
+      tbody.innerHTML = list.map(a => {
+        const receivedAt = a.createdAt
+          ? new Date(a.createdAt).toLocaleString('en-IN', { day:'2-digit', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit' })
+          : '—';
+        const statusLower = (a.status || 'pending').toLowerCase();
+        return `
+          <tr>
+            <td>
+              <div class="client-name">${esc(a.name)}</div>
+              <div class="client-meta"><i class="fa-solid fa-phone"></i>${esc(a.phone)}</div>
+            </td>
+            <td><span class="service-badge is-callback"><i class="fa-solid fa-phone-volume"></i> Callback Request</span></td>
+            <td>
+              <div class="schedule-date" style="font-size:13px">${receivedAt}</div>
+            </td>
+            <td>
+              <span class="status-pill ${statusLower}">
+                <i class="fa-solid ${statusLower === 'confirmed' || statusLower === 'completed' ? 'fa-check' : 'fa-hourglass-half'}"></i>
+                ${esc(a.status)}
+              </span>
+            </td>
+            <td style="max-width:200px;font-size:12px;color:var(--text-muted)">${esc(a.notes || '—')}</td>
+            <td>
+              <div class="actions-group">
+                <button class="act-btn check" onclick="toggleStatus('${a.id}')" title="Mark Called / Complete">
+                  <i class="fa-solid fa-circle-check"></i>
+                </button>
+                <button class="act-btn whatsapp" onclick="openWhatsApp('${a.id}')" title="Message on WhatsApp">
+                  <i class="fa-brands fa-whatsapp"></i>
+                </button>
+                <button class="act-btn trash" onclick="deleteEntry('${a.id}')" title="Delete">
+                  <i class="fa-solid fa-trash-can"></i>
+                </button>
+              </div>
+            </td>
+          </tr>`;
+      }).join('');
+    }
+
+    // ─────────────────────────────────────────────────────
+    // ACTIONS (localStorage + Firestore)
+    // ─────────────────────────────────────────────────────
+    function confirmAppointment(id) {
+      updateEntryStatus(id, 'confirmed');
+    }
+    function cancelAppointment(id) {
+      updateEntryStatus(id, 'cancelled');
+    }
+
+    async function updateEntryStatus(id, newStatus) {
+      allData = allData.map(a => {
+        if (a.id === id) { a.status = newStatus; }
+        return a;
+      });
+      save();
+      renderAppointments();
+      renderCallbacks();
+      updateStats();
+      if (db) {
+        const { error } = await db.from('appointments').update({ status: newStatus }).eq('id', id);
+        if (error) console.warn('Supabase status update failed:', error.message);
+      }
+    }
+
+    async function toggleStatus(id) {
+      let updatedStatus = 'Pending';
+      allData = allData.map(a => {
+        if (a.id === id) {
+          a.status = a.status === 'Pending' ? 'Completed' : 'Pending';
+          updatedStatus = a.status;
+        }
+        return a;
+      });
+      save();
+      renderAppointments();
+      renderCallbacks();
+      updateStats();
+      if (db) {
+        const { error } = await db.from('appointments').update({ status: updatedStatus }).eq('id', id);
+        if (error) console.warn('Supabase status toggle failed:', error.message);
+      }
+    }
+
+    async function deleteEntry(id) {
+      if (!confirm('Delete this entry? This cannot be undone.')) return;
+      allData = allData.filter(a => a.id !== id);
+      knownIds.delete(id);
+      save();
+      renderAppointments();
+      renderCallbacks();
+      updateStats();
+      if (db) {
+        const { error } = await db.from('appointments').delete().eq('id', id);
+        if (error) console.warn('Supabase delete failed:', error.message);
+      }
+    }
+
+    function save() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(allData));
+        localStorage.setItem('lumora_appointments', JSON.stringify(allData));
+      } catch (err) {
+        console.warn('LocalStorage save failed:', err);
+      }
+    }
+
+    window.exportAll = function() {
+      exportToCSV(allData, 'all_appointments.csv');
+    };
+
+    window.exportSection = function(section) {
+      if (section === 'appointments') {
+        exportToCSV(getAppointments(), 'appointments.csv');
+      } else if (section === 'callbacks') {
+        exportToCSV(getCallbacks(), 'callbacks.csv');
+      }
+    };
+
+    function exportToCSV(dataList, filename) {
+      const headers = 'ID,Name,Phone,Email,Date,Time,Service,Message/Notes,Status,Created At\n';
+      const rows = dataList.map(a => [
+        a.id || '',
+        a.name || '',
+        a.phone || '',
+        a.email || '',
+        a.date || '',
+        a.time || '',
+        a.service || '',
+        (a.notes || a.message || '').replace(/"/g, '""'),
+        a.status || '',
+        a.createdAt || ''
+      ].map(val => `"${val}"`).join(',')).join('\n');
+
+      const blob = new Blob([headers + rows], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = filename;
+      link.click();
+      URL.revokeObjectURL(url);
+    }
+
+    // ─────────────────────────────────────────────────────
+    // TOAST NOTIFICATIONS
+    // ─────────────────────────────────────────────────────
+    function showToast(entry) {
+      const isCallback = entry.service === 'Callback Request';
+      const container = document.getElementById('toastContainer');
+      if (!container) return;
+      const div = document.createElement('div');
+      div.className = 'toast' + (isCallback ? ' call-toast' : '');
+      div.innerHTML = `
+        <div class="toast-icon">
+          <i class="fa-solid ${isCallback ? 'fa-phone-volume' : 'fa-calendar-check'}"></i>
+        </div>
+        <div class="toast-body">
+          <div class="toast-title">${isCallback ? '📞 New Callback Request' : '📅 New Appointment Booked'}</div>
+          <div class="toast-sub">${esc(entry.name)} — ${isCallback ? entry.phone : entry.service}</div>
+        </div>`;
+      container.appendChild(div);
+      setTimeout(() => {
+        div.style.animation = 'slideOutRight 0.35s ease forwards';
+        setTimeout(() => div.remove(), 350);
+      }, 5000);
+    }
+
+    // ─────────────────────────────────────────────────────
+    // UTILS
+    // ─────────────────────────────────────────────────────
+    function formatDate(d) {
+      if (!d) return '—';
+      try {
+        return new Date(d + 'T00:00:00').toLocaleDateString('en-IN', { weekday:'short', day:'2-digit', month:'short', year:'numeric' });
+      } catch (_) { return d; }
+    }
+
+    function today() {
+      return new Date().toISOString().slice(0,10);
+    }
+
+    function esc(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g,'&amp;')
+        .replace(/</g,'&lt;')
+        .replace(/>/g,'&gt;')
+        .replace(/"/g,'&quot;')
+        .replace(/'/g,'&#039;');
+    }
+
+    window.openWhatsApp = function(id) {
+      const entry = allData.find(a => a.id === id);
+      if (!entry) return;
+      
+      const phone = entry.phone.trim();
+      let cleanPhone = phone.replace(/\D/g, '');
+      if (cleanPhone.length === 10) {
+        cleanPhone = '91' + cleanPhone;
+      }
+      
+      let msg = '';
+      if (entry.service === 'Callback Request') {
+        msg = `Hi ${entry.name}, this is Redesign Dental Clinic. You requested a callback. How can we help you?`;
+      } else {
+        msg = `Hi ${entry.name}, this is Redesign Dental Clinic. Confirming your appointment on ${entry.date} at ${entry.time} for ${entry.service}.`;
+      }
+      
+      const url = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(msg)}`;
+      window.open(url, '_blank');
+    };
+
+    // ── LOGOUT HANDLER (called from HTML onclick) ─────────────────
+    window.handleLogout = async function() {
+      if (!db) return;
+      await db.auth.signOut();
+    };
+
+    // ── AUTH & INITIALIZATION ────────────────────────────────────
+    let db = null;
+    let realtimeChannel = null;
+
+    function getDb() {
+      if (window._supabase) return window._supabase;
+      if (typeof supabase !== 'undefined') {
+        const SUPABASE_URL      = 'https://yuscpiwmmcbajvdslxzr.supabase.co';
+        const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inl1c2NwaXdtbWNiYWp2ZHNseHpyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE5MzYwMzYsImV4cCI6MjA5NzUxMjAzNn0.ruYM81IB08w7N5ZDfiu9fjzuZzcl0jloHxU4xF5pwHc';
+        window._supabase = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        return window._supabase;
+      }
+      return null;
+    }
+
+    async function loadFromSupabase() {
+      if (!db) return;
+      const { data, error } = await db.from('appointments').select('*').order('created_at', { ascending: false });
+      if (error) {
+        console.warn('Error loading from Supabase:', error.message);
+        return;
+      }
+      allData = data.map(item => ({
+        ...item,
+        createdAt: item.created_at
+      }));
+      save();
+      
+      const isInitial = (knownIds.size === 0);
+      allData.forEach(a => {
+        if (isInitial) {
+          knownIds.add(a.id);
+        } else if (!knownIds.has(a.id)) {
+          showToast(a);
+          knownIds.add(a.id);
+        }
+      });
+      
+      updateStats();
+      renderAppointments();
+      renderCallbacks();
+    }
+
+    function setupRealtimeChannel() {
+      if (!db) return;
+      realtimeChannel = db.channel('appointments_realtime')
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'appointments' }, payload => {
+          console.log('Realtime change received:', payload);
+          if (payload.eventType === 'INSERT') {
+            const newItem = {
+              ...payload.new,
+              createdAt: payload.new.created_at,
+              _isNew: true
+            };
+            allData.unshift(newItem);
+            save();
+            showToast(newItem);
+            knownIds.add(newItem.id);
+            updateStats();
+            renderAppointments();
+            renderCallbacks();
+          } else if (payload.eventType === 'UPDATE') {
+            allData = allData.map(a => {
+              if (a.id === payload.new.id) {
+                return {
+                  ...payload.new,
+                  createdAt: payload.new.created_at
+                };
+              }
+              return a;
+            });
+            save();
+            updateStats();
+            renderAppointments();
+            renderCallbacks();
+          } else if (payload.eventType === 'DELETE') {
+            allData = allData.filter(a => a.id !== payload.old.id);
+            knownIds.delete(payload.old.id);
+            save();
+            updateStats();
+            renderAppointments();
+            renderCallbacks();
+          }
+        })
+        .subscribe();
+    }
+
+    function initAuth() {
+      db = getDb();
+      if (!db) {
+        setTimeout(initAuth, 50);
+        return;
+      }
+
+      const loginOverlay    = document.getElementById('loginOverlay');
+      const dashboardWrap   = document.getElementById('dashboardWrap');
+      const logoutBtn       = document.getElementById('logoutBtn');
+      const sbPill          = document.getElementById('fbStatusPill');
+      const loginBtn        = document.getElementById('loginBtn');
+      const loginErr        = document.getElementById('loginErr');
+      const pwField         = document.getElementById('login-password');
+      const pwToggle        = document.getElementById('pwToggle');
+      const emailField      = document.getElementById('login-email');
+
+      if (pwToggle && pwField) {
+        pwToggle.addEventListener('click', () => {
+          const isHidden = pwField.type === 'password';
+          pwField.type = isHidden ? 'text' : 'password';
+          const icon = pwToggle.querySelector('i') || pwToggle;
+          if (icon) {
+            icon.className = isHidden ? 'fa-solid fa-eye-slash' : 'fa-solid fa-eye';
+          }
+        });
+      }
+
+      async function handleLogin() {
+        const email = emailField.value.trim();
+        const password = pwField.value.trim();
+
+        if (!email || !password) {
+          loginErr.textContent = "Please fill in all fields.";
+          loginErr.style.display = 'block';
+          return;
+        }
+
+        loginBtn.disabled = true;
+        loginBtn.innerHTML = 'Signing in... <i class="fa-solid fa-spinner fa-spin"></i>';
+        loginErr.style.display = 'none';
+
+        const { error } = await db.auth.signInWithPassword({ email, password });
+        if (error) {
+          let msg = error.message;
+          if (msg === 'Invalid login credentials') {
+            msg = 'Invalid email or password. Please try again.';
+          }
+          loginErr.textContent = msg;
+          loginErr.style.display = 'block';
+          loginBtn.disabled = false;
+          loginBtn.innerHTML = 'Login <i class="fa-solid fa-arrow-right-to-bracket"></i>';
+        }
+      }
+
+      if (loginBtn) {
+        loginBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          handleLogin();
+        });
+      }
+
+      [emailField, pwField].forEach(field => {
+        if (field) {
+          field.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+              e.preventDefault();
+              handleLogin();
+            }
+          });
+        }
+      });
+
+      if (logoutBtn) {
+        logoutBtn.addEventListener('click', async (e) => {
+          e.preventDefault();
+          const { error } = await db.auth.signOut();
+          if (error) console.warn('Sign out error:', error.message);
+        });
+      }
+
+      db.auth.onAuthStateChange((event, session) => {
+        if (session) {
+          loginOverlay.style.display  = 'none';
+          dashboardWrap.style.display = 'block';
+          logoutBtn.style.display     = 'inline-flex';
+          if (sbPill) {
+            sbPill.style.display = 'inline-flex';
+            sbPill.innerHTML = '<span class="status-indicator online"></span> Supabase Connected';
+          }
+          loginBtn.disabled = false;
+          loginBtn.innerHTML = 'Login <i class="fa-solid fa-arrow-right-to-bracket"></i>';
+          loginErr.style.display = 'none';
+          loadFromSupabase();
+          if (!realtimeChannel) setupRealtimeChannel();
+        } else {
+          loginOverlay.style.display  = 'flex';
+          dashboardWrap.style.display = 'none';
+          logoutBtn.style.display     = 'none';
+          if (sbPill) sbPill.style.display = 'none';
+          if (realtimeChannel) {
+            db.removeChannel(realtimeChannel);
+            realtimeChannel = null;
+          }
+          allData = [];
+          renderAppointments();
+          renderCallbacks();
+          updateStats();
+        }
+      });
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initAuth);
+    } else {
+      initAuth();
+    }
+  </script>
+
+</body>
+</html>
+

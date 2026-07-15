@@ -1,0 +1,92 @@
+window.i18nTranslations = window.i18nTranslations || {};
+window.i18nTranslations['hi'] = {
+  // Navigation & General
+  "Home": "होम",
+  "About Us": "हमारे बारे में",
+  "Services": "सेवाएं",
+  "Gallery": "गैलरी",
+  "Blog": "ब्लॉग",
+  "Blogs": "ब्लॉग",
+  "Pages": "पेज",
+  "Contact Us": "संपर्क करें",
+  "Get Appointment": "अपॉइंटमेंट लें",
+  "Book Appointment": "अपॉइंटमेंट बुक करें",
+  "Book a visit": "मुलाकात बुक करें",
+  "Emergency Contact": "आपातकालीन संपर्क",
+  "Call :": "कॉल :",
+  "Email:": "ईमेल:",
+  "Mon- Fri": "सोम-शुक्र",
+  "Sat-Sun": "शनि-रवि",
+
+  // Forms
+  "Get a callback within 10 minutes": "10 मिनट के भीतर कॉल बैक प्राप्त करें",
+  "Your name": "आपका नाम",
+  "Phone number": "फ़ोन नंबर",
+  "Request a callback": "कॉल बैक का अनुरोध करें",
+  "No spam. A real person calls you back, fast.": "कोई स्पैम नहीं। एक वास्तविक व्यक्ति आपको तुरंत कॉल करेगा।",
+  "Thanks! You're all set.": "धन्यवाद! आपका अपॉइंटमेंट सेट हो गया है।",
+  "Our team will call you within 10 minutes.": "हमारी टीम आपको 10 मिनट के भीतर कॉल करेगी।",
+  "Full Name *": "पूरा नाम *",
+  "Phone *": "फ़ोन *",
+  "Phone Number *": "फ़ोन नंबर *",
+  "Email Address *": "ईमेल पता *",
+  "Required Service *": "आवश्यक सेवा *",
+  "Special Notes / Desired Schedule": "विशेष नोट्स / वांछित समय",
+  "Preferred Date": "पसंदीदा तारीख",
+  "Preferred Time": "पसंदीदा समय",
+  "Message (optional)": "संदेश (वैकल्पिक)",
+  "Submit Request &rarr;": "अनुरोध जमा करें &rarr;",
+  "Submit Request": "अनुरोध जमा करें",
+  "Booking...": "बुकिंग हो रही है...",
+  "Please enter your name and phone number.": "कृपया अपना नाम और फ़ोन नंबर दर्ज करें।",
+  "Appointment booked! We will confirm shortly.": "अपॉइंटमेंट बुक हो गया है! हम जल्द ही पुष्टि करेंगे।",
+  "Saved locally. Our team will contact you soon.": "स्थानीय रूप से सहेजा गया। हमारी टीम जल्द ही आपसे संपर्क करेगी।",
+  "Please select a valid date and verify CAPTCHA.": "कृपया एक वैध तिथि चुनें और कैप्चा सत्यापित करें।",
+  "Verify you are human *": "सत्यापित करें कि आप मानव हैं *",
+  "Invalid CAPTCHA verification. Please try again.": "अमान्य कैप्चा सत्यापन। कृपया पुनः प्रयास करें।",
+
+  // Hero Section
+  "Great teeth are always in style": "सच्ची मुस्कान हमेशा फैशन में रहती है",
+  "Serving Banjara Hills, Hyderabad with advanced dental care — implants, orthodontics, cosmetic dentistry and more. Your smile, perfected.": "बंजारा हिल्स, हैदराबाद में उन्नत दंत चिकित्सा सेवा — इम्प्लांट, ऑर्थोडॉन्टिक्स, कॉस्मेटिक डेंटिस्ट्री और बहुत कुछ। आपकी मुस्कान, हमारी जिम्मेदारी।",
+  "Ready for a healthier smile? Book your visit today. Click here": "एक स्वस्थ मुस्कान के लिए तैयार हैं? आज ही अपनी मुलाकात बुक करें। यहाँ क्लिक करें",
+
+  // Our Story
+  "Our Story": "हमारी कहानी",
+  "Redefining Dental Care with Trust, Innovation in": "विश्वास और नवीनता के साथ दंत चिकित्सा को पुनर्परिभाषित करना",
+  "Dental Wellness": "दंत कल्याण",
+  "Comfort & Care": "आराम और देखभाल",
+  "Patients say they feel less anxious during visits with us": "मरीजों का कहना है कि वे हमारे साथ अपनी यात्रा के दौरान कम चिंतित महसूस करते हैं",
+  "Advanced Technology": "उन्नत तकनीक",
+  "We use state-of-the-art diagnostic and treatment tools for accuracy": "हम सटीकता के लिए अत्याधुनिक नैदानिक और उपचार उपकरणों का उपयोग करते हैं",
+
+  // Services details
+  "Dental Implants": "दंत प्रत्यारोपण (इम्प्लांट्स)",
+  "Root Canal Treatment": "रूट कैनाल उपचार",
+  "Teeth Whitening": "दांतों के ब्रेसिज़ / ऑर्थोडॉन्टिक्स",
+  "Braces / Orthodontics": "दांतों के ब्रेसिज़ / ऑर्थोडॉन्टिक्स",
+  "Cosmetic Dentistry": "कॉस्मेटिक दंत चिकित्सा",
+  "Dental Veneers": "दंत लिबास (वेनियर्स)",
+  "Teeth Cleaning": "दांतों की सफाई (क्लीनिंग)",
+  "Pediatric Dentistry": "बच्चों की दंत चिकित्सा",
+  "General Consultation": "सामान्य परामर्श",
+  "Other": "अन्य",
+
+  // Testimonials
+  "What Our Patients Say": "हमारे मरीज क्या कहते हैं",
+  "Read reviews from real patients who experienced our professional care.": "उन वास्तविक रोगियों की समीक्षाएं पढ़ें जिन्होंने हमारी पेशेवर देखभाल का अनुभव किया।",
+
+  // Footer & Headings
+  "Advanced technology, a caring team, and treatments designed to keep your smile healthy for life.": "उन्नत तकनीक, एक देखभाल करने वाली टीम, और आपके मुस्कुराते चेहरे को जीवन भर स्वस्थ रखने के लिए डिज़ाइन किए गए उपचार।",
+  "Navigation": "नेविगेशन",
+  "Legal": "कानूनी",
+  "Follow us": "फॉलो करें",
+  "Terms & Conditions": "नियम और शर्तें",
+  "Cookies": "कुकीज़",
+  "Licenses": "लाइसेंस",
+  "404": "404 पेज",
+  "Privacy Policy": "गोपनीयता नीति",
+  "Instruction": "निर्देश",
+  "Styleguide": "स्टाइलगाइड",
+  "Online Appointment Request": "ऑनलाइन अपॉइंटमेंट अनुरोध",
+  "Please request a day and time, and select the type of dental treatment you require. Our coordinator will follow up to finalize your slot.": "कृपया दिन और समय का अनुरोध करें, और अपनी आवश्यकता के अनुसार दंत चिकित्सा के प्रकार का चयन करें। हमारे समन्वयक आपके स्लॉट को अंतिम रूप देने के लिए आपसे संपर्क करेंगे।"
+};

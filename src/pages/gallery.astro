@@ -1,0 +1,222 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Navbar from "../components/Navbar.astro";
+import Footer from "../components/Footer.astro";
+import FloatingButtons from "../components/FloatingButtons.astro";
+---
+
+<Layout title="Patient Gallery | Redesign Dental Clinic" description="Explore the happy smiles of our patients and read about their dental journey with Redesign Dental Clinic." theme="teal" showSchema={false}>
+  <div class="page-wrapper">
+    <Navbar theme="teal" />
+    <main class="main-wrapper">
+      <header class="section_hero">
+                    <div class="section-padding padding-hero">
+                        <div class="container">
+                            <div class="section_component">
+                                <div class="service-hero_content">
+                                    <div class="content-align-center">
+                                        <div class="margin-bottom margin-16px">
+                                            <h1 hero-text-split="" class="heading">Our Happy Patients</h1>
+                                        </div>
+                                        <div class="margin-bottom margin-32px">
+                                            <p style="opacity:1;" class="service-hero_para">A picture is worth a thousand words. See the beautiful smiles and confidence we have helped restore at Redesign Dental Clinic.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="hero_gradient"></div>
+                </header>
+
+                <section class="section_gallery">
+                    <div class="section-padding" style="padding:60px 0 120px 0;">
+                        <div class="container">
+                            <div class="section_component">
+                                <div class="gallery-grid">
+                                    <div class="gallery-item" data-index="0" data-src="images/before_teeth_1.jpg" data-title="Smile Makeover (Before)">
+                                        <img src="images/before_teeth_1.jpg" alt="Smile Makeover (Before)" loading="lazy">
+                                        <div class="gallery-overlay">
+                                            <h4 class="gallery-name">Smile Makeover (Before)</h4>
+                                            <p class="gallery-desc">Smile Makeover Journey</p>
+                                        </div>
+                                    </div>
+                                    <div class="gallery-item" data-index="1" data-src="images/after_teeth_1.jpg" data-title="Smile Makeover (After)">
+                                        <img src="images/after_teeth_1.jpg" alt="Smile Makeover (After)" loading="lazy">
+                                        <div class="gallery-overlay">
+                                            <h4 class="gallery-name">Smile Makeover (After)</h4>
+                                            <p class="gallery-desc">Restored Confidence</p>
+                                        </div>
+                                    </div>
+                                    <div class="gallery-item" data-index="2" data-src="images/before_teeth_2.jpg" data-title="Dental Implant (Before)">
+                                        <img src="images/before_teeth_2.jpg" alt="Dental Implant (Before)" loading="lazy">
+                                        <div class="gallery-overlay">
+                                            <h4 class="gallery-name">Dental Implant (Before)</h4>
+                                            <p class="gallery-desc">Implantology Journey</p>
+                                        </div>
+                                    </div>
+                                    <div class="gallery-item" data-index="3" data-src="images/after_teeth_2.jpg" data-title="Dental Implant (After)">
+                                        <img src="images/after_teeth_2.jpg" alt="Dental Implant (After)" loading="lazy">
+                                        <div class="gallery-overlay">
+                                            <h4 class="gallery-name">Dental Implant (After)</h4>
+                                            <p class="gallery-desc">Perfect Smile Restored</p>
+                                        </div>
+                                    </div>
+                                    <div class="gallery-item" data-index="4" data-src="images/1-1.jpg" data-title="Brite Smile Transformation">
+                                        <img src="images/1-1.jpg" alt="Brite Smile Transformation" loading="lazy">
+                                        <div class="gallery-overlay">
+                                            <h4 class="gallery-name">Brite Smile Transformation</h4>
+                                            <p class="gallery-desc">Cosmetic Excellence</p>
+                                        </div>
+                                    </div>
+                                    <div class="gallery-item" data-index="5" data-src="images/10.jpg" data-title="Confident Smile Patient">
+                                        <img src="images/10.jpg" alt="Confident Smile Patient" loading="lazy">
+                                        <div class="gallery-overlay">
+                                            <h4 class="gallery-name">Confident Smile Patient</h4>
+                                            <p class="gallery-desc">Happy Outcomes</p>
+                                        </div>
+                                    </div>
+                                    <div class="gallery-item" data-index="6" data-src="images/11.jpg" data-title="Preventive Dentistry Success">
+                                        <img src="images/11.jpg" alt="Preventive Dentistry Success" loading="lazy">
+                                        <div class="gallery-overlay">
+                                            <h4 class="gallery-name">Preventive Dentistry Success</h4>
+                                            <p class="gallery-desc">Healthy Smiles</p>
+                                        </div>
+                                    </div>
+                                    <div class="gallery-item" data-index="7" data-src="images/14.jpg" data-title="Healthy Smile Journey">
+                                        <img src="images/14.jpg" alt="Healthy Smile Journey" loading="lazy">
+                                        <div class="gallery-overlay">
+                                            <h4 class="gallery-name">Healthy Smile Journey</h4>
+                                            <p class="gallery-desc">Patient Satisfaction</p>
+                                        </div>
+                                    </div>
+                                    <div class="gallery-item" data-index="8" data-src="images/15.jpg" data-title="Braces Treatment Success">
+                                        <img src="images/15.jpg" alt="Braces Treatment Success" loading="lazy">
+                                        <div class="gallery-overlay">
+                                            <h4 class="gallery-name">Braces Treatment Success</h4>
+                                            <p class="gallery-desc">Perfect Alignment</p>
+                                        </div>
+                                    </div>
+                                    <div class="gallery-item" data-index="9" data-src="images/16.jpg" data-title="Restorative Dentistry Patient">
+                                        <img src="images/16.jpg" alt="Restorative Dentistry Patient" loading="lazy">
+                                        <div class="gallery-overlay">
+                                            <h4 class="gallery-name">Restorative Dentistry Patient</h4>
+                                            <p class="gallery-desc">Full Rehabilitation</p>
+                                        </div>
+                                    </div>
+                                    <div class="gallery-item" data-index="10" data-src="images/17.jpg" data-title="Cosmetic Veneers Success">
+                                        <img src="images/17.jpg" alt="Cosmetic Veneers Success" loading="lazy">
+                                        <div class="gallery-overlay">
+                                            <h4 class="gallery-name">Cosmetic Veneers Success</h4>
+                                            <p class="gallery-desc">Smile Makeover</p>
+                                        </div>
+                                    </div>
+                                    <div class="gallery-item" data-index="11" data-src="images/18.jpg" data-title="Happy Patient Consultation">
+                                        <img src="images/18.jpg" alt="Happy Patient Consultation" loading="lazy">
+                                        <div class="gallery-overlay">
+                                            <h4 class="gallery-name">Happy Patient Consultation</h4>
+                                            <p class="gallery-desc">Gentle Treatment</p>
+                                        </div>
+                                    </div>
+                                    <div class="gallery-item" data-index="12" data-src="images/2-1.jpg" data-title="Teeth Whitening Success">
+                                        <img src="images/2-1.jpg" alt="Teeth Whitening Success" loading="lazy">
+                                        <div class="gallery-overlay">
+                                            <h4 class="gallery-name">Teeth Whitening Success</h4>
+                                            <p class="gallery-desc">Bright Smiles</p>
+                                        </div>
+                                    </div>
+                                    <div class="gallery-item" data-index="13" data-src="images/21.jpg" data-title="Gentle Care Smile">
+                                        <img src="images/21.jpg" alt="Gentle Care Smile" loading="lazy">
+                                        <div class="gallery-overlay">
+                                            <h4 class="gallery-name">Gentle Care Smile</h4>
+                                            <p class="gallery-desc">Compassionate Team</p>
+                                        </div>
+                                    </div>
+                                    <div class="gallery-item" data-index="14" data-src="images/266974067_135968318816733_3409194608756020211_n.jpg" data-title="Clear Aligners Transformation">
+                                        <img src="images/266974067_135968318816733_3409194608756020211_n.jpg" alt="Clear Aligners Transformation" loading="lazy">
+                                        <div class="gallery-overlay">
+                                            <h4 class="gallery-name">Clear Aligners Transformation</h4>
+                                            <p class="gallery-desc">Invisible Braces</p>
+                                        </div>
+                                    </div>
+                                    <div class="gallery-item" data-index="15" data-src="images/278211379_734134057614055_6441445144783909838_n.jpg" data-title="Family Dentistry Happy Patient">
+                                        <img src="images/278211379_734134057614055_6441445144783909838_n.jpg" alt="Family Dentistry Happy Patient" loading="lazy">
+                                        <div class="gallery-overlay">
+                                            <h4 class="gallery-name">Family Dentistry Happy Patient</h4>
+                                            <p class="gallery-desc">Care for Generations</p>
+                                        </div>
+                                    </div>
+                                    <div class="gallery-item" data-index="16" data-src="images/286972629_130394369664007_6971501439913534831_n.jpg" data-title="Pediatric Care Happy Smile">
+                                        <img src="images/286972629_130394369664007_6971501439913534831_n.jpg" alt="Pediatric Care Happy Smile" loading="lazy">
+                                        <div class="gallery-overlay">
+                                            <h4 class="gallery-name">Pediatric Care Happy Smile</h4>
+                                            <p class="gallery-desc">Kids Dental Care</p>
+                                        </div>
+                                    </div>
+                                    <div class="gallery-item" data-index="17" data-src="images/289813768_1439902143116833_2178718375520754533_n.jpg" data-title="Orthodontic Smile Patient">
+                                        <img src="images/289813768_1439902143116833_2178718375520754533_n.jpg" alt="Orthodontic Smile Patient" loading="lazy">
+                                        <div class="gallery-overlay">
+                                            <h4 class="gallery-name">Orthodontic Smile Patient</h4>
+                                            <p class="gallery-desc">Smile Correction</p>
+                                        </div>
+                                    </div>
+                                    <div class="gallery-item" data-index="18" data-src="images/3-1.jpg" data-title="Dental Crown Success">
+                                        <img src="images/3-1.jpg" alt="Dental Crown Success" loading="lazy">
+                                        <div class="gallery-overlay">
+                                            <h4 class="gallery-name">Dental Crown Success</h4>
+                                            <p class="gallery-desc">Natural Finish</p>
+                                        </div>
+                                    </div>
+                                    <div class="gallery-item" data-index="19" data-src="images/4-1.jpg" data-title="Full Mouth Restoration">
+                                        <img src="images/4-1.jpg" alt="Full Mouth Restoration" loading="lazy">
+                                        <div class="gallery-overlay">
+                                            <h4 class="gallery-name">Full Mouth Restoration</h4>
+                                            <p class="gallery-desc">Complete Treatment</p>
+                                        </div>
+                                    </div>
+                                    <div class="gallery-item" data-index="20" data-src="images/5-1.jpg" data-title="Teeth Alignment Success">
+                                        <img src="images/5-1.jpg" alt="Teeth Alignment Success" loading="lazy">
+                                        <div class="gallery-overlay">
+                                            <h4 class="gallery-name">Teeth Alignment Success</h4>
+                                            <p class="gallery-desc">Smile Restoration</p>
+                                        </div>
+                                    </div>
+                                    <div class="gallery-item" data-index="21" data-src="images/7-1.jpg" data-title="Dental Implant Success">
+                                        <img src="images/7-1.jpg" alt="Dental Implant Success" loading="lazy">
+                                        <div class="gallery-overlay">
+                                            <h4 class="gallery-name">Dental Implant Success</h4>
+                                            <p class="gallery-desc">Expert Implantology</p>
+                                        </div>
+                                    </div>
+                                    <div class="gallery-item" data-index="22" data-src="images/8-1.jpg" data-title="Healthy Smile Glow">
+                                        <img src="images/8-1.jpg" alt="Healthy Smile Glow" loading="lazy">
+                                        <div class="gallery-overlay">
+                                            <h4 class="gallery-name">Healthy Smile Glow</h4>
+                                            <p class="gallery-desc">Oral Wellness</p>
+                                        </div>
+                                    </div>
+                                    <div class="gallery-item" data-index="23" data-src="images/WhatsApp-Image-2022-08-31-at-7.30.51-PM.jpeg" data-title="Radiant Happy Patient">
+                                        <img src="images/WhatsApp-Image-2022-08-31-at-7.30.51-PM.jpeg" alt="Radiant Happy Patient" loading="lazy">
+                                        <div class="gallery-overlay">
+                                            <h4 class="gallery-name">Radiant Happy Patient</h4>
+                                            <p class="gallery-desc">Great Teeth Always</p>
+                                        </div>
+                                    </div>
+                                    <div class="gallery-item" data-index="24" data-src="images/nig-e1656267110127.jpg" data-title="Happy Customer Review">
+                                        <img src="images/nig-e1656267110127.jpg" alt="Happy Customer Review" loading="lazy">
+                                        <div class="gallery-overlay">
+                                            <h4 class="gallery-name">Happy Customer Review</h4>
+                                            <p class="gallery-desc">Professional Dentistry</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+    </main>
+    
+    <Footer theme="teal" />
+  </div>
+  <FloatingButtons theme="teal" showWhatsApp={false} />
+</Layout>

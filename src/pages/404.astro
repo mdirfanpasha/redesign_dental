@@ -1,0 +1,29 @@
+---
+import Layout from "../layouts/Layout.astro";
+import FloatingButtons from "../components/FloatingButtons.astro";
+---
+
+<Layout title="Page not found | Lumora Dental" description="" theme="teal">
+<h1>404</h1><p>We couldn't find that page.</p><a href="index.html">Back to home</a>
+<script is:inline>
+/* Lumora image guard: any failed/empty image -> on-brand gradient SVG so nothing ever looks broken. */
+(function(){
+  function ph(label){
+    var t=(label||'Lumora Dental').replace(/[<>&]/g,'').slice(0,22);
+    var svg='<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">'
+     +'<defs><linearGradient id="lg" x1="0" y1="0" x2="1280" y2="720" gradientUnits="userSpaceOnUse">'
+     +'<stop offset="0" stop-color="#24a3b1"/><stop offset="1" stop-color="#011f23"/></linearGradient></defs>'
+     +'<rect width="1280" height="720" fill="url(#lg)"/>'
+     +'<circle cx="640" cy="298" r="44" fill="#fff" opacity="0.9"/>'
+     +'<text x="640" y="436" fill="#fff" font-family="Sora,Arial" font-size="40" font-weight="600" text-anchor="middle" opacity="0.92">'+t+'</text></svg>';
+    return 'data:image/svg+xml;utf8,'+encodeURIComponent(svg);
+  }
+  function bind(im){
+    im.addEventListener('error',function(){ if(im.dataset.fbk)return; im.dataset.fbk='1'; im.src=ph(im.alt); });
+    if(im.complete && im.naturalWidth===0 && !im.dataset.fbk){ im.dataset.fbk='1'; im.src=ph(im.alt); }
+  }
+  document.querySelectorAll('img').forEach(bind);
+})();
+</script>
+  <FloatingButtons theme="teal" />
+</Layout>

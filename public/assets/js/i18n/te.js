@@ -1,0 +1,92 @@
+window.i18nTranslations = window.i18nTranslations || {};
+window.i18nTranslations['te'] = {
+  // Navigation & General
+  "Home": "హోమ్",
+  "About Us": "మా గురించి",
+  "Services": "సేవలు",
+  "Gallery": "గ్యాలరీ",
+  "Blog": "బ్లాగ్",
+  "Blogs": "బ్లాగ్",
+  "Pages": "పేజీలు",
+  "Contact Us": "మమ్మల్ని సంప్రదించండి",
+  "Get Appointment": "అపాయింట్‌మెంట్ తీసుకోండి",
+  "Book Appointment": "అపాయింట్‌మెంట్ బుక్ చేయండి",
+  "Book a visit": "సందర్శన బుక్ చేయండి",
+  "Emergency Contact": "అత్యవసర సంప్రదింపు",
+  "Call :": "కాల్ :",
+  "Email:": "ఇమెయిల్:",
+  "Mon- Fri": "సోమ-శుక్ర",
+  "Sat-Sun": "శని-ఆది",
+
+  // Forms
+  "Get a callback within 10 minutes": "10 నిమిషాల్లో కాల్‌బ్యాక్ పొందండి",
+  "Your name": "మీ పేరు",
+  "Phone number": "ఫోన్ నంబర్",
+  "Request a callback": "కాల్‌బ్యాక్ అభ్యర్థించండి",
+  "No spam. A real person calls you back, fast.": "స్పామ్ లేదు. ఒక నిజమైన వ్యక్తి మీకు వేగంగా కాల్ చేస్తారు.",
+  "Thanks! You're all set.": "ధన్యవాదాలు! మీ పని పూర్తయింది.",
+  "Our team will call you within 10 minutes.": "మా బృందం 10 నిమిషాల్లో మీకు కాల్ చేస్తుంది.",
+  "Full Name *": "పూర్తి పేరు *",
+  "Phone *": "ఫోన్ *",
+  "Phone Number *": "ఫోన్ నంబర్ *",
+  "Email Address *": "ఇమెయిల్ చిరునామా *",
+  "Required Service *": "అవసరమైన సేవ *",
+  "Special Notes / Desired Schedule": "ప్రత్యేక గమనికలు / కావలసిన సమయం",
+  "Preferred Date": "ప్రాధాన్య తేదీ",
+  "Preferred Time": "ప్రాధాన్య సమయం",
+  "Message (optional)": "సందేశం (ఐచ్ఛికం)",
+  "Submit Request &rarr;": "అభ్యర్థనను సమర్పించండి &rarr;",
+  "Submit Request": "అభ్యర్థనను సమర్పించండి",
+  "Booking...": "బుకింగ్ అవుతోంది...",
+  "Please enter your name and phone number.": "దయచేసి మీ పేరు మరియు ఫోన్ నంబర్ నమోదు చేయండి.",
+  "Appointment booked! We will confirm shortly.": "అపాయింట్‌మెంట్ బుక్ చేయబడింది! మేము త్వరలో ధృవీకరిస్తాము.",
+  "Saved locally. Our team will contact you soon.": "స్థానికంగా సేవ్ చేయబడింది. మా బృందం త్వరలో మిమ్మల్ని సంప్రదిస్తుంది.",
+  "Please select a valid date and verify CAPTCHA.": "దయచేసి సరైన తేదీని ఎంచుకోండి మరియు క్యాప్చాను ధృవీకరించండి.",
+  "Verify you are human *": "మీరు మానవులని ధృవీకరించండి *",
+  "Invalid CAPTCHA verification. Please try again.": "అమరిన క్యాప్చా ధృవీకరణ. దయచేసి మళ్లీ ప్రయత్నించండి.",
+
+  // Hero Section
+  "Great teeth are always in style": "గొప్ప పళ్ళు ఎల్లప్పుడూ స్టైల్‌లో ఉంటాయి",
+  "Serving Banjara Hills, Hyderabad with advanced dental care — implants, orthodontics, cosmetic dentistry and more. Your smile, perfected.": "బంజారా హిల్స్, హైదరాబాద్‌లో అధునాతన దంత సంరక్షణను అందిస్తోంది — ఇంప్లాంట్లు, ఆర్థోడాంటిక్స్, కాస్మెటిక్ డెంటిస్ట్రీ మరియు మరిన్ని. మీ చిరునవ్వు, పరిపూర్ణం.",
+  "Ready for a healthier smile? Book your visit today. Click here": "ఆరోగ్యకరమైన చిరునవ్వు కోసం సిద్ధంగా ఉన్నారా? ఈ రోజే మీ సందర్శనను బుక్ చేసుకోండి. ఇక్కడ క్లిక్ చేయండి",
+
+  // Our Story
+  "Our Story": "మా కథ",
+  "Redefining Dental Care with Trust, Innovation in": "నమ్మకం మరియు ఆవిష్కరణలతో దంత సంరక్షణను పునర్నిర్వచించడం",
+  "Dental Wellness": "దంత క్షేమం",
+  "Comfort & Care": "సౌకర్యం & సంరక్షణ",
+  "Patients say they feel less anxious during visits with us": "మా వద్దకు వచ్చినప్పుడు ఆందోళన తక్కువగా ఉందని రోగులు చెబుతున్నారు",
+  "Advanced Technology": "అధునాతన సాంకేతికత",
+  "We use state-of-the-art diagnostic and treatment tools for accuracy": "మేము ఖచ్చితత్వం కోసం అత్యాధునిక రోగనిర్ధారణ మరియు చికిత్స సాధనాలను ఉపయోగిస్తాము",
+
+  // Services details
+  "Dental Implants": "దంత ఇంప్లాంట్లు",
+  "Root Canal Treatment": "రూట్ కెనాల్ చికిత్స",
+  "Teeth Whitening": "పళ్ళు తెల్లబడటం (వైట్నింగ్)",
+  "Braces / Orthodontics": "దంత బ్రేసెస్ / ఆర్థోడాంటిక్స్",
+  "Cosmetic Dentistry": "కాస్మెటిక్ డెంటిస్ట్రీ",
+  "Dental Veneers": "దంత వెనీర్స్",
+  "Teeth Cleaning": "పళ్ళ క్లీనింగ్",
+  "Pediatric Dentistry": "పిల్లల దంత వైద్యం",
+  "General Consultation": "సాధారణ సంప్రదింపులు",
+  "Other": "ఇతర",
+
+  // Testimonials
+  "What Our Patients Say": "మా రోగులు ఏమంటున్నారు",
+  "Read reviews from real patients who experienced our professional care.": "మా వృత్తిపరమైన సంరక్షణను అనుభవించిన నిజమైన రోగుల నుండి సమీక్షలను చదవండి.",
+
+  // Footer & Headings
+  "Advanced technology, a caring team, and treatments designed to keep your smile healthy for life.": "అధునాతన సాంకేతికత, సంరక్షణ కలిగిన బృందం మరియు మీ చిరునవ్వును జీవితాంతం ఆరోగ్యంగా ఉంచడానికి రూపొందించిన చికిత్సలు.",
+  "Navigation": "నేవిగేషన్",
+  "Legal": "చట్టపరమైన",
+  "Follow us": "మమ్మల్ని అనుసరించండి",
+  "Terms & Conditions": "నిబంధనలు & నిబంధనలు",
+  "Cookies": "కుకీలు",
+  "Licenses": "లైసెన్సులు",
+  "404": "404 పేజీ",
+  "Privacy Policy": "గోపनीयత విధానం",
+  "Instruction": "సూచనలు",
+  "Styleguide": "స్టైల్ గైడ్",
+  "Online Appointment Request": "ఆన్‌లైన్ అపాయింట్‌మెంట్ అభ్యర్థన",
+  "Please request a day and time, and select the type of dental treatment you require. Our coordinator will follow up to finalize your slot.": "దయచేసి రోజు మరియు సమయాన్ని అభ్యర్థించండి మరియు మీకు అవసరమైన దంత చికిత్స రకాన్ని ఎంచుకోండి. మా సమన్వయకర్త మీ స్లాట్‌ను ఖరారు చేయడానికి సంప్రదిస్తారు."
+};

@@ -1,0 +1,92 @@
+window.i18nTranslations = window.i18nTranslations || {};
+window.i18nTranslations['ar'] = {
+  // Navigation & General
+  "Home": "الرئيسية",
+  "About Us": "من نحن",
+  "Services": "خدماتنا",
+  "Gallery": "المعرض",
+  "Blog": "المدونة",
+  "Blogs": "المدونة",
+  "Pages": "الصفحات",
+  "Contact Us": "اتصل بنا",
+  "Get Appointment": "احجز موعدًا",
+  "Book Appointment": "احجز موعدًا",
+  "Book a visit": "احجز زيارة",
+  "Emergency Contact": "الاتصال بالطوارئ",
+  "Call :": "الاتصال :",
+  "Email:": "البريد الإلكتروني:",
+  "Mon- Fri": "الأثنين - الجمعة",
+  "Sat-Sun": "السبت - الأحد",
+
+  // Forms
+  "Get a callback within 10 minutes": "اتصل بنا لتتلقى ردًا في غضون 10 دقائق",
+  "Your name": "اسمك الكامل",
+  "Phone number": "رقم الهاتف",
+  "Request a callback": "طلب إعادة اتصال",
+  "No spam. A real person calls you back, fast.": "لا توجد رسائل مزعجة. سيتصل بك شخص حقيقي سريعًا.",
+  "Thanks! You're all set.": "شكرًا لك! تم إرسال طلبك بنجاح.",
+  "Our team will call you within 10 minutes.": "سيتصل بك فريقنا في غضون 10 دقائق.",
+  "Full Name *": "الاسم الكامل *",
+  "Phone *": "رقم الهاتف *",
+  "Phone Number *": "رقم الهاتف *",
+  "Email Address *": "البريد الإلكتروني *",
+  "Required Service *": "الخدمة المطلوبة *",
+  "Special Notes / Desired Schedule": "ملاحظات خاصة / الجدول المفضل",
+  "Preferred Date": "التاريخ المفضل",
+  "Preferred Time": "الوقت المفضل",
+  "Message (optional)": "الرسالة (اختياري)",
+  "Submit Request &rarr;": "إرسال الطلب &rarr;",
+  "Submit Request": "إرسال الطلب",
+  "Booking...": "جاري الحجز...",
+  "Please enter your name and phone number.": "يرجى إدخال اسمك ورقم هاتفك.",
+  "Appointment booked! We will confirm shortly.": "تم حجز الموعد بنجاح! سنقوم بالتأكيد قريبًا.",
+  "Saved locally. Our team will contact you soon.": "تم الحفظ محليًا. سيتصل بك فريقنا قريبًا.",
+  "Please select a valid date and verify CAPTCHA.": "يرجى تحديد تاريخ صالح والتحقق من كود الكابتشا.",
+  "Verify you are human *": "يرجى التحقق من أنك إنسان *",
+  "Invalid CAPTCHA verification. Please try again.": "فشل التحقق من الكابتشا. يرجى المحاولة مرة أخرى.",
+
+  // Hero Section
+  "Great teeth are always in style": "الأسنان الجميلة تدوم دائمًا كعنوان للأناقة",
+  "Serving Banjara Hills, Hyderabad with advanced dental care — implants, orthodontics, cosmetic dentistry and more. Your smile, perfected.": "نقدم خدماتنا في بنجارا هيلز، حيدر أباد مع رعاية أسنان متقدمة — زراعة الأسنان، تقويم الأسنان، تجميل الأسنان، وأكثر. ابتسامتك، مثالية.",
+  "Ready for a healthier smile? Book your visit today. Click here": "هل أنت مستعد لابتسامة أكثر صحة؟ احجز زيارتك اليوم. انقر هنا",
+
+  // Our Story
+  "Our Story": "قصتنا",
+  "Redefining Dental Care with Trust, Innovation in": "إعادة تعريف رعاية الأسنان بالثقة والابتكار في",
+  "Dental Wellness": "صحة الأسنان",
+  "Comfort & Care": "الراحة والرعاية",
+  "Patients say they feel less anxious during visits with us": "يقول مرضانا إنهم يشعرون بقلق أقل أثناء زياراتهم لنا",
+  "Advanced Technology": "تكنولوجيا متقدمة",
+  "We use state-of-the-art diagnostic and treatment tools for accuracy": "نحن نستخدم أحدث أدوات التشخيص والعلاج لضمان الدقة",
+
+  // Services details
+  "Dental Implants": "زراعة الأسنان",
+  "Root Canal Treatment": "علاج عصب الأسنان",
+  "Teeth Whitening": "تبييض الأسنان",
+  "Braces / Orthodontics": "تقويم الأسنان",
+  "Cosmetic Dentistry": "تجميل الأسنان",
+  "Dental Veneers": "قشور الأسنان (الفينير)",
+  "Teeth Cleaning": "تنظيف الأسنان",
+  "Pediatric Dentistry": "طب أسنان الأطفال",
+  "General Consultation": "استشارة عامة",
+  "Other": "أخرى",
+
+  // Testimonials
+  "What Our Patients Say": "ماذا يقول مرضانا",
+  "Read reviews from real patients who experienced our professional care.": "اقرأ مراجعات المرضى الحقيقيين الذين عاينوا رعايتنا المهنية.",
+
+  // Footer & Headings
+  "Advanced technology, a caring team, and treatments designed to keep your smile healthy for life.": "تكنولوجيا متقدمة، فريق يهتم بك، وعلاجات مصممة للحفاظ على صحة ابتسامتك مدى الحياة.",
+  "Navigation": "التصفح",
+  "Legal": "الجانب القانوني",
+  "Follow us": "تابعنا على",
+  "Terms & Conditions": "الشروط والأحكام",
+  "Cookies": "الارتباطات (الكوكيز)",
+  "Licenses": "التراخيص",
+  "404": "صفحة 404",
+  "Privacy Policy": "سياسة الخصوصية",
+  "Instruction": "التعليمات",
+  "Styleguide": "دليل التصميم",
+  "Online Appointment Request": "طلب موعد عبر الإنترنت",
+  "Please request a day and time, and select the type of dental treatment you require. Our coordinator will follow up to finalize your slot.": "يرجى طلب يوم ووقت محددين، واختيار نوع علاج الأسنان المطلوب. سيقوم منسق المواعيد بالاتصال بك لتأكيد موعدك النهائي."
+};

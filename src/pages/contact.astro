@@ -1,0 +1,233 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Navbar from "../components/Navbar.astro";
+import Footer from "../components/Footer.astro";
+import FloatingButtons from "../components/FloatingButtons.astro";
+---
+
+<Layout title="Contact Us & Book Appointment | Redesign Dental Clinic" description="Contact Redesign Dental Clinic in Banjara Hills, Hyderabad. Find clinic hours, phone numbers, map directions, or send a secure booking request online." theme="teal">
+  <Navbar theme="teal" />
+
+  <!-- Page Header Banner -->
+  <section class="page-header">
+    <div class="container">
+      <h1>Contact Us</h1>
+      <div class="breadcrumbs">
+        <a href="/">Home</a>
+        <span>/</span>
+        <span>Contact Us</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Grid Section -->
+  <section class="section">
+    <div class="container">
+      <div class="contact-grid">
+        <!-- Contact Meta Information & Hours -->
+        <div class="contact-meta">
+          <h2 class="section-title">Get In Touch</h2>
+          <p>Have a question or want to confirm clinic availability? Our front desk reception team is happy to assist. Give us a call, send an email, or fill out our contact form.</p>
+          
+          <div class="contact-card-sub" style="border-left: 4px solid var(--color-primary);">
+            <h3 style="font-size:1.1rem; margin-bottom:1rem; text-transform:uppercase;"><i class="fa-solid fa-location-dot" style="color:var(--color-accent); margin-right:0.5rem;"></i> Clinic Location</h3>
+            <p id="contact-address" style="margin-bottom:0; font-size:0.95rem;">Road No. 12, Banjara Hills, Hyderabad, Telangana, 500034</p>
+          </div>
+
+          <div class="contact-card-sub" style="border-left: 4px solid var(--color-primary);">
+            <h3 style="font-size:1.1rem; margin-bottom:1rem; text-transform:uppercase;"><i class="fa-solid fa-circle-info" style="color:var(--color-accent); margin-right:0.5rem;"></i> Reach Us</h3>
+            <p style="margin-bottom:0.5rem; font-size:0.95rem;"><strong>Phone:</strong> <span id="contact-phone">+91 7386256486</span></p>
+            <p style="margin-bottom:0; font-size:0.95rem;"><strong>Email:</strong> <span id="contact-email">hello@redesigndentalclinic.com</span></p>
+          </div>
+
+          <div class="contact-card-sub" style="border-left: 4px solid var(--color-primary);">
+            <h3 style="font-size:1.1rem; margin-bottom:1rem; text-transform:uppercase;"><i class="fa-solid fa-clock" style="color:var(--color-accent); margin-right:0.5rem;"></i> Operating Hours</h3>
+            <div class="hours-grid" id="contact-hours-grid">
+              <div style="display: flex; justify-content: space-between; margin-bottom: 6px; font-size: 0.95rem;">
+                <strong>Mon - Fri:</strong>
+                <span>8:00 AM - 5:00 PM</span>
+              </div>
+              <div style="display: flex; justify-content: space-between; font-size: 0.95rem;">
+                <strong>Sat - Sun:</strong>
+                <span>9:30 AM - 5:30 PM</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Appointment / Booking Form -->
+        <div id="book" class="contact-form-container">
+          <h2 class="section-title">Online Appointment Request</h2>
+          <p>Please request a day and time, and select the type of dental treatment you require. Our coordinator will follow up to finalize your slot.</p>
+          
+          <form id="booking-contact-form" class="contact-form" novalidate>
+            <!-- Status message container -->
+            <div id="form-status-message" class="form-status" style="margin-bottom: 12px; font-size: 14px; font-weight: 600;"></div>
+            
+            <div class="form-group-row">
+              <div class="form-group">
+                <label for="form-name">Full Name *</label>
+                <input type="text" id="form-name" class="form-control" placeholder="Your full name" required>
+              </div>
+              <div class="form-group">
+                <label for="form-phone">Phone Number *</label>
+                <input type="tel" id="form-phone" class="form-control" placeholder="Phone number" required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="form-email">Email Address *</label>
+              <input type="email" id="form-email" class="form-control" placeholder="yourname@email.com" required>
+            </div>
+
+            <div class="form-group">
+              <label for="form-service">Required Service *</label>
+              <select id="form-service" class="form-control" required style="height: auto;">
+                <option value="" disabled selected>-- Select a Dental Service --</option>
+                <option value="Preventative Exam & Cleaning">Preventative Exam & Cleaning</option>
+                <option value="Cosmetic Whitening / Veneers">Cosmetic Whitening / Veneers</option>
+                <option value="Restorative Implants / Bridges">Restorative Implants / Bridges</option>
+                <option value="Invisalign & Orthodontics">Invisalign & Orthodontics</option>
+                <option value="Urgent Emergency Relief">Urgent Emergency Relief</option>
+                <option value="Other / General Query">Other / General Query</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="form-message">Special Notes / Desired Schedule</label>
+              <textarea id="form-message" class="form-control" placeholder="Mention preferred weekday timings, primary tooth issues, or health program numbers (CDCP/IFHP)..."></textarea>
+            </div>
+
+            <!-- Cloudflare Turnstile CAPTCHA Widget -->
+            <div class="cf-turnstile" data-sitekey="1x00000000000000000000AA" data-theme="light" style="margin-bottom: 14px; min-height: 65px;"></div>
+
+            <button type="submit" class="btn btn-primary btn-full">Submit Request &rarr;</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Map Section -->
+  <section class="section" style="padding-top:0;">
+    <div class="container">
+      <div class="map-container" style="min-height: 450px;">
+        <iframe 
+          id="contact-map-iframe" 
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3807.0371457193635!2d78.44186591487723!3d17.414217288062823!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb973a11b6ff0f%3A0xe10688a44c9b13!2sBanjara%20Hills%2C%20Hyderabad%2C%20Telangana!5e0!3m2!1sen!2sin!4v1680000000000!5m2!1sen!2sin" 
+          allowfullscreen="" 
+          loading="lazy" 
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <Footer theme="teal" />
+
+  <script is:inline>
+    document.addEventListener('DOMContentLoaded', () => {
+      const form = document.getElementById('booking-contact-form');
+      if (!form) return;
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const statusEl = document.getElementById('form-status-message');
+        const submitBtn = form.querySelector('button[type="submit"]');
+        
+        const name = document.getElementById('form-name').value.trim();
+        const phone = document.getElementById('form-phone').value.trim();
+        const email = document.getElementById('form-email').value.trim();
+        const service = document.getElementById('form-service').value;
+        const message = document.getElementById('form-message').value.trim();
+        
+        // Get Turnstile token
+        const turnstileInput = form.querySelector('[name="cf-turnstile-response"]');
+        const captchaToken = turnstileInput ? turnstileInput.value : '';
+
+        if (!name || !phone || !email || !service) {
+          statusEl.style.color = '#e05555';
+          statusEl.innerHTML = '⚠ Please fill in all required fields.';
+          return;
+        }
+
+        if (!captchaToken) {
+          statusEl.style.color = '#e05555';
+          statusEl.innerHTML = '⚠ Please complete the CAPTCHA verification.';
+          return;
+        }
+
+        // Loading state
+        submitBtn.disabled = true;
+        const origText = submitBtn.innerHTML;
+        submitBtn.innerHTML = 'Submitting...';
+        statusEl.innerHTML = '';
+
+        try {
+          const response = await fetch('/api/submit-form', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              formType: 'contact',
+              name,
+              phone,
+              email,
+              service,
+              notes: message,
+              'cf-turnstile-response': captchaToken
+            })
+          });
+
+          const result = await response.json();
+          
+          if (result.success) {
+            statusEl.style.color = '#4caf80';
+            statusEl.innerHTML = '✅ Appointment request submitted successfully! We will confirm shortly.';
+            form.reset();
+            if (typeof turnstile !== 'undefined') turnstile.reset();
+          } else {
+            statusEl.style.color = '#e05555';
+            statusEl.innerHTML = `⚠ ${result.error || 'Submission failed. Please try again.'}`;
+            if (typeof turnstile !== 'undefined') turnstile.reset();
+          }
+        } catch (err) {
+          console.error(err);
+          statusEl.style.color = '#e05555';
+          statusEl.innerHTML = '⚠ Network error. Please try again later.';
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = origText;
+        }
+      });
+    });
+  </script>
+
+
+    <!-- Floating Instagram Button -->
+    <a href="https://www.instagram.com/redesign.dental.clinics/" target="_blank" rel="noopener noreferrer"
+       id="float-instagram"
+       aria-label="Follow us on Instagram"
+       style="
+         position:fixed;
+         bottom:90px;
+         right:24px;
+         width:52px;
+         height:52px;
+         border-radius:50%;
+         background:linear-gradient(135deg,#f09433 0%,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888 100%);
+         display:flex;
+         align-items:center;
+         justify-content:center;
+         box-shadow:0 4px 20px rgba(220,39,67,0.45);
+         z-index:99998;
+         transition:transform 0.25s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.25s ease;
+         text-decoration:none;
+       "
+       onmouseover="this.style.transform='scale(1.15)';this.style.boxShadow='0 8px 28px rgba(220,39,67,0.6)'"
+       onmouseout="this.style.transform='scale(1)';this.style.boxShadow='0 4px 20px rgba(220,39,67,0.45)'">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="white">
+          <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+        </svg>
+    </a>
+  <FloatingButtons theme="teal" />
+</Layout>
